@@ -1,0 +1,3708 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" id="meta-theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HomeHub">
+    <title>HomeHub Panel v3.0</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='13' y='13' width='16' height='16' rx='4' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Crect x='35' y='13' width='16' height='16' rx='4' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Crect x='35' y='35' width='16' height='16' rx='4' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Crect x='13' y='35' width='16' height='16' rx='4' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" id="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='44' height='44' rx='11' fill='none' stroke='%23ffffff' stroke-width='12'/%3E%3Crect x='100' y='36' width='44' height='44' rx='11' fill='none' stroke='%23ffffff' stroke-width='12'/%3E%3Crect x='100' y='100' width='44' height='44' rx='11' fill='none' stroke='%23ffffff' stroke-width='12'/%3E%3Crect x='36' y='100' width='44' height='44' rx='11' fill='none' stroke='%23ffffff' stroke-width='12'/%3E%3C/svg%3E">
+    <link rel="manifest" id="pwa-manifest-link">
+    <style>
+        /* ==========================================================================
+           1. VARIABLES DE DISEÑO Y PALETA DE COLORES (TEMA OSCURO POR DEFECTO)
+           ========================================================================== */
+        :root {
+            /* Fondos principales personalizables */
+            --bg-primary: #0f172a;
+            --bg-gradient-1: #0b1120;
+            --bg-gradient-2: #1e293b;
+            
+            /* Tarjetas (Glassmorphism) */
+            --card-bg: rgba(30, 41, 59, 0.68);
+            --card-bg-hover: rgba(30, 41, 59, 0.94);
+            --card-border: rgba(148, 163, 184, 0.16);
+            --card-border-hover: rgba(6, 182, 212, 0.5);
+            
+            /* Textos */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            
+            /* Acentos principales personalizables */
+            --accent-primary: #06b6d4;
+            --accent-secondary: #10b981;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            
+            /* Resaltado de búsqueda (<mark>) */
+            --mark-bg: rgba(6, 182, 212, 0.28);
+            --mark-text: #67e8f9;
+            --mark-border: rgba(6, 182, 212, 0.45);
+
+            /* Scrollbar */
+            --scrollbar-track: #0b1120;
+            --scrollbar-thumb: #334155;
+            --scrollbar-thumb-hover: var(--accent-primary);
+            
+            /* UI Elements */
+            --input-bg: rgba(15, 23, 42, 0.78);
+            --pill-bg: rgba(30, 41, 59, 0.58);
+            --pill-hover: rgba(51, 65, 85, 0.88);
+            --modal-bg: rgba(15, 23, 42, 0.96);
+            --shadow-card: 0 8px 32px -4px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 14px 36px -6px rgba(6, 182, 212, 0.22);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           2. VARIABLES PARA TEMA CLARO
+           ========================================================================== */
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-gradient-1: #e2e8f0;
+            --bg-gradient-2: #f8fafc;
+            
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-bg-hover: rgba(255, 255, 255, 0.99);
+            --card-border: rgba(15, 23, 42, 0.09);
+            --card-border-hover: rgba(6, 182, 212, 0.5);
+            
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+
+            --mark-bg: rgba(6, 182, 212, 0.22);
+            --mark-text: #0e7490;
+            --mark-border: rgba(6, 182, 212, 0.4);
+
+            --scrollbar-track: #e2e8f0;
+            --scrollbar-thumb: #94a3b8;
+            --scrollbar-thumb-hover: var(--accent-primary);
+            
+            --input-bg: rgba(255, 255, 255, 0.9);
+            --pill-bg: rgba(255, 255, 255, 0.78);
+            --pill-hover: rgba(255, 255, 255, 1);
+            --modal-bg: rgba(255, 255, 255, 0.98);
+            --shadow-card: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 14px 32px -6px rgba(6, 182, 212, 0.18);
+        }
+
+        /* ==========================================================================
+           3. SCROLLBAR PERSONALIZADO Y RESET BASE
+           ========================================================================== */
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 999px;
+            border: 2px solid var(--scrollbar-track);
+            transition: background 0.2s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 12% 15%, color-mix(in srgb, var(--accent-primary) 16%, transparent) 0%, transparent 44%),
+                radial-gradient(circle at 88% 80%, color-mix(in srgb, var(--accent-secondary) 14%, transparent) 0%, transparent 46%),
+                linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding: 2rem 1.25rem 4.5rem;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           4. ENCABEZADO (TÍTULO + v2.5, SALUDO, RELOJ, PALETA Y TEMA)
+           ========================================================================== */
+        .header {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem;
+            z-index: 20;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+            flex-shrink: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-text h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            background: linear-gradient(90deg, var(--text-main), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            box-shadow: 0 3px 10px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            user-select: none;
+        }
+
+        .greeting {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .clock-widget {
+            text-align: right;
+            margin-right: 0.4rem;
+        }
+
+        .clock-time {
+            font-size: 1.85rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        .clock-date {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-transform: capitalize;
+            margin-top: 0.2rem;
+        }
+
+        .icon-action-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .icon-action-btn:hover,
+        .icon-action-btn.active {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .install-app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            height: 42px;
+            padding: 0 0.95rem;
+            border-radius: var(--radius-md);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 42%, var(--card-border));
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 18%, var(--input-bg)), color-mix(in srgb, var(--accent-secondary) 16%, var(--input-bg)));
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .install-app-btn:hover {
+            border-color: var(--accent-primary);
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 32%, transparent);
+        }
+
+        .install-app-btn.installed {
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #34d399;
+        }
+
+        [data-theme="light"] .install-app-btn.installed {
+            color: #059669;
+        }
+
+        .pwa-guide-banner {
+            display: none;
+            margin-bottom: 1.35rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-lg);
+            background: var(--card-bg-hover);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border-hover);
+            box-shadow: var(--shadow-card);
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            animation: popFadeIn 0.2s ease;
+        }
+
+        .pwa-guide-banner.open {
+            display: flex;
+        }
+
+        .pwa-guide-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .pwa-guide-content strong {
+            color: var(--text-main);
+        }
+
+        .pwa-guide-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .pwa-guide-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 6px;
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .pwa-guide-close:hover {
+            color: var(--text-main);
+            background: rgba(148, 163, 184, 0.15);
+        }
+
+        /* ==========================================================================
+           4B. PANEL PERSONALIZADOR DE COLORES (MODO OSCURO / MODO CLARO)
+           ========================================================================== */
+        .palette-popover {
+            position: absolute;
+            top: calc(100% + 0.75rem);
+            right: 1.5rem;
+            width: 340px;
+            max-width: calc(100vw - 2.5rem);
+            background: var(--modal-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border-hover);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+            padding: 1.25rem;
+            display: none;
+            z-index: 100;
+            animation: popFadeIn 0.2s ease;
+        }
+
+        .palette-popover.open {
+            display: block;
+        }
+
+        @keyframes popFadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .palette-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .palette-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .palette-mode-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+            color: var(--accent-primary);
+            text-transform: uppercase;
+        }
+
+        .palette-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 6px;
+            display: flex;
+        }
+
+        .palette-close:hover {
+            color: var(--text-main);
+            background: rgba(148, 163, 184, 0.15);
+        }
+
+        .palette-subtitle {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-subtle);
+            margin-bottom: 0.5rem;
+        }
+
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .preset-swatch {
+            height: 32px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .preset-swatch:hover {
+            transform: scale(1.08);
+            border-color: var(--text-main);
+        }
+
+        .color-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            background: rgba(148, 163, 184, 0.07);
+            padding: 0.45rem 0.7rem;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .color-row input[type="color"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 26px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .color-row input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        .color-row input[type="color"]::-webkit-color-swatch {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+        }
+
+        .palette-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-reset-colors {
+            width: 100%;
+            padding: 0.55rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset-colors:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* ==========================================================================
+           5. BARRA DE BÚSQUEDA RÁPIDA INTEGRADA Y RESALTADO (<mark>)
+           ========================================================================== */
+        .search-wrapper {
+            margin-bottom: 1.35rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 0.5rem 0.75rem;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            gap: 0.75rem;
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 20%, transparent), var(--shadow-card);
+        }
+
+        .search-icon {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            padding-left: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            font-size: 1.05rem;
+            padding: 0.65rem 0.25rem;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-subtle);
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-clear {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: var(--radius-sm);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-clear:hover {
+            color: var(--text-main);
+            background: rgba(148, 163, 184, 0.15);
+        }
+
+        .btn-web-search {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1.15rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-web-search:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+        }
+
+        .search-hint {
+            font-size: 0.8rem;
+            color: var(--text-subtle);
+            margin-top: 0.55rem;
+            padding-left: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        kbd {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            padding: 0.1rem 0.4rem;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        mark.search-highlight {
+            background: var(--mark-bg);
+            color: var(--mark-text);
+            border: 1px solid var(--mark-border);
+            border-radius: 4px;
+            padding: 0 0.2rem;
+            font-weight: inherit;
+        }
+
+        /* ==========================================================================
+           6. BARRA DE FILTROS INTERACTIVOS POR CATEGORÍA + CONTROLES COLAPSAR
+           ========================================================================== */
+        .filter-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 2.25rem;
+            padding: 0.25rem 0;
+        }
+
+        .filter-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .filter-primary-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .filter-pills-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .collapse-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            margin-left: auto;
+        }
+
+        .btn-collapse-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.48rem 0.85rem;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-collapse-all:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: var(--pill-hover);
+        }
+
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.52rem 0.95rem;
+            border-radius: 999px;
+            background: var(--pill-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .filter-pill:hover {
+            background: var(--pill-hover);
+            color: var(--text-main);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .filter-pill.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+        }
+
+        .filter-pill[data-filter="favorites"].active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+        }
+
+        .filter-pill[data-filter="recents"].active {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+        }
+
+        .pill-divider {
+            width: 1px;
+            height: 22px;
+            background: var(--card-border);
+            margin: 0 0.15rem;
+        }
+
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .filter-pill.active .pill-dot {
+            background: #ffffff !important;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        }
+
+        .pill-count {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.12rem 0.45rem;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            color: inherit;
+        }
+
+        .filter-pill.active .pill-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+           7. CATEGORÍAS AUTOCOLAPSABLES, VISTA DE RECIENTES Y CUADRÍCULA
+           ========================================================================== */
+        .category-section,
+        .recents-section {
+            margin-bottom: 2.25rem;
+            transition: opacity 0.25s ease;
+        }
+
+        .recents-section {
+            display: none;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+            padding: 0.45rem 0.65rem;
+            border-bottom: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition);
+        }
+
+        .category-header:hover {
+            background: rgba(148, 163, 184, 0.07);
+        }
+
+        .recents-section .category-header {
+            cursor: default;
+        }
+
+        .recents-section .category-header:hover {
+            background: transparent;
+        }
+
+        .category-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .category-chevron {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .category-section.collapsed .category-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .category-section.collapsed .category-header {
+            margin-bottom: 0;
+        }
+
+        /* Animación suave de acordeón con CSS Grid */
+        .category-collapse-body {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+            opacity: 1;
+        }
+
+        .category-collapse-inner {
+            overflow: hidden;
+            padding: 0.25rem 0.1rem 0.45rem;
+        }
+
+        .category-section.collapsed .category-collapse-body {
+            grid-template-rows: 0fr;
+            opacity: 0;
+        }
+
+        .category-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .category-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+            flex-shrink: 0;
+        }
+
+        .category-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .category-count {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            background: rgba(148, 163, 184, 0.12);
+            padding: 0.18rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .btn-clear-recents {
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(244, 63, 94, 0.28);
+            color: #fb7185;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: var(--transition);
+        }
+
+        .btn-clear-recents:hover {
+            background: rgba(244, 63, 94, 0.22);
+            color: #ffffff;
+            border-color: #f43f5e;
+        }
+
+        [data-theme="light"] .btn-clear-recents {
+            color: #e11d48;
+        }
+
+        [data-theme="light"] .btn-clear-recents:hover {
+            color: #ffffff;
+            background: #e11d48;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* ==========================================================================
+           8. TARJETAS INTERACTIVAS DE ENLACES + BOTÓN ESTRELLA DE FAVORITOS
+           ========================================================================== */
+        .link-card {
+            --card-accent: var(--accent-primary);
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem 1.35rem;
+            min-height: 94px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--card-accent);
+            opacity: 0.85;
+            transition: var(--transition);
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            background: var(--card-bg-hover);
+            border-color: var(--card-accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-card:hover::before {
+            opacity: 1;
+            width: 6px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: var(--card-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+            transition: var(--transition);
+        }
+
+        .link-card:hover .card-icon {
+            background: var(--card-accent);
+            color: #ffffff;
+            transform: scale(1.06);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-title {
+            font-size: 1.04rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--text-main);
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .card-meta-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .recent-time-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.45rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .card-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.22rem 0.52rem;
+            border-radius: 6px;
+            background: rgba(148, 163, 184, 0.12);
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .link-card:hover .card-badge {
+            color: var(--text-main);
+            border-color: var(--card-accent);
+        }
+
+        .fav-btn {
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: var(--text-subtle);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .fav-btn:hover {
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(245, 158, 11, 0.4);
+            transform: scale(1.1);
+        }
+
+        .fav-btn.is-fav {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.18);
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
+        .fav-btn.is-fav svg {
+            fill: #f59e0b;
+        }
+
+        /* ==========================================================================
+           9. ESTADO VACÍO CONTEXTUAL CON ACCIONES RÁPIDAS
+           ========================================================================== */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 3.25rem 1.75rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px dashed var(--card-border);
+            border-radius: var(--radius-lg);
+            color: var(--text-muted);
+            margin-top: 1rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .empty-icon-wrap {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.1rem;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.45rem;
+        }
+
+        .empty-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.55;
+        }
+
+        .empty-desc strong {
+            color: var(--accent-primary);
+        }
+
+        .empty-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .empty-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .empty-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .empty-btn.primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-primary) 32%, transparent);
+        }
+
+        .empty-btn.primary:hover {
+            color: #ffffff;
+            opacity: 0.93;
+        }
+
+        /* ==========================================================================
+           10. BOTÓN FLOTANTE "VOLVER ARRIBA" Y PIE DE PÁGINA
+           ========================================================================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.75rem;
+            right: 1.75rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--card-bg-hover);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border-hover);
+            color: var(--accent-primary);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px color-mix(in srgb, var(--accent-primary) 42%, transparent);
+        }
+
+        .footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-subtle);
+        }
+
+        /* ==========================================================================
+           11. RESPONSIVE (MÓVILES Y TABLETS)
+           ========================================================================== */
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem 0.85rem 4rem;
+            }
+            .header {
+                padding: 1.25rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+                padding-top: 0.75rem;
+                border-top: 1px solid var(--card-border);
+            }
+            .clock-widget {
+                text-align: left;
+            }
+            .btn-web-search span {
+                display: none;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .pill-divider {
+                display: none;
+            }
+            .palette-popover {
+                right: 0.75rem;
+                left: 0.75rem;
+                width: auto;
+            }
+            .back-to-top {
+                bottom: 1.15rem;
+                right: 1.15rem;
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ======================================================================
+             SECCIÓN 1: ENCABEZADO (TÍTULO + v2.5, SALUDO, RELOJ, PALETA Y TEMA)
+             ====================================================================== -->
+        <header class="header">
+            <div class="brand-section">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title-row">
+                        <h1>HomeHub Panel</h1>
+                        <span class="version-badge">v3.0</span>
+                    </div>
+                    <p id="greeting-text" class="greeting">Bienvenido a tu centro de control local y nube</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="clock-widget">
+                    <div id="clock-time" class="clock-time">00:00:00</div>
+                    <div id="clock-date" class="clock-date">Cargando fecha...</div>
+                </div>
+
+                <!-- Botón instalar PWA -->
+                <button id="install-app-btn" type="button" class="install-app-btn" title="Instalar HomeHub Panel como aplicación" aria-label="Instalar App">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span id="install-app-label">Instalar App</span>
+                </button>
+
+                <!-- Botón abrir personalizador de colores -->
+                <button id="palette-toggle" class="icon-action-btn" title="Personalizar colores de tema" aria-label="Personalizar colores">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                    </svg>
+                </button>
+
+                <!-- Botón alternar modo oscuro/claro -->
+                <button id="theme-toggle" class="icon-action-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+                    <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="icon-moon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- POPOVER PERSONALIZADOR DE COLORES (INDEPENDIENTE POR MODO) -->
+            <div id="palette-popover" class="palette-popover" role="dialog" aria-label="Personalización de colores">
+                <div class="palette-header">
+                    <div class="palette-title">
+                        <span>Paleta de Colores</span>
+                        <span id="palette-mode-label" class="palette-mode-tag">Oscuro</span>
+                    </div>
+                    <button type="button" id="palette-close" class="palette-close" aria-label="Cerrar paleta">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="palette-subtitle">Presets rápidos</div>
+                <div class="presets-grid" id="presets-grid"></div>
+
+                <div class="palette-subtitle">Colores personalizados (<span id="palette-mode-hint">Modo Oscuro</span>)</div>
+                <div class="color-controls">
+                    <label class="color-row">
+                        <span>Acento principal</span>
+                        <input type="color" id="picker-primary" value="#06b6d4">
+                    </label>
+                    <label class="color-row">
+                        <span>Acento secundario</span>
+                        <input type="color" id="picker-secondary" value="#10b981">
+                    </label>
+                    <label class="color-row">
+                        <span>Fondo base</span>
+                        <input type="color" id="picker-bg" value="#0f172a">
+                    </label>
+                    <label class="color-row">
+                        <span>Superficie de tarjetas</span>
+                        <input type="color" id="picker-card" value="#1e293b">
+                    </label>
+                </div>
+
+                <div class="palette-footer">
+                    <button type="button" id="btn-reset-colors" class="btn-reset-colors">Restablecer colores de este modo</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- AVISO GUÍA PWA (CUANDO NO HAY PROMPT NATIVO O YA ESTÁ INSTALADA) -->
+        <div id="pwa-guide-banner" class="pwa-guide-banner" role="region" aria-label="Guía de instalación PWA">
+            <div class="pwa-guide-content">
+                <div class="pwa-guide-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                        <polyline points="8 12 12 16 16 12"></polyline>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                    </svg>
+                </div>
+                <div id="pwa-guide-text">
+                    <strong>Instalar HomeHub Panel:</strong> Abre el menú del navegador (<strong>⋮</strong> o <strong>Compartir</strong>) y elige <em>"Instalar aplicación"</em> o <em>"Añadir a pantalla de inicio"</em>. Para que el Service Worker cachee recursos en segundo plano, sirve el archivo vía <code>http://localhost</code> o <code>https://</code>.
+                </div>
+            </div>
+            <button type="button" id="pwa-guide-close" class="pwa-guide-close" aria-label="Cerrar guía de instalación">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- ======================================================================
+             SECCIÓN 2: BARRA DE BÚSQUEDA RÁPIDA (FILTRO LOCAL + GOOGLE)
+             ====================================================================== -->
+        <section class="search-wrapper">
+            <form id="search-form" class="search-bar" autocomplete="off">
+                <div class="search-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    class="search-input" 
+                    placeholder="Filtra por nombre, servicio, servidor, IP o etiqueta..."
+                    aria-label="Buscar o filtrar enlaces"
+                >
+                <div class="search-actions">
+                    <button type="button" id="btn-clear" class="btn-clear" title="Limpiar búsqueda">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button type="submit" class="btn-web-search" title="Buscar en Google">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span>Buscar en Google</span>
+                    </button>
+                </div>
+            </form>
+            <div class="search-hint">
+                <span>Haz clic en el título de cada categoría para colapsar/expandir &bull; <kbd>Enter</kbd> busca en Google</span>
+                <span>Atajo rápido: <kbd>/</kbd></span>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2B: BARRA DE FILTROS POR CATEGORÍA + CONTROLES COLAPSAR
+             ====================================================================== -->
+        <nav class="filter-bar" aria-label="Filtrar por categoría">
+            <div class="filter-top-row">
+                <div class="filter-primary-group">
+                    <button type="button" class="filter-pill active" data-filter="all">
+                        <span>Todas</span>
+                        <span class="pill-count" id="count-all">38</span>
+                    </button>
+                    <button type="button" class="filter-pill" data-filter="favorites">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f59e0b;">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>Favoritos</span>
+                        <span class="pill-count" id="count-favorites">0</span>
+                    </button>
+                    <button type="button" class="filter-pill" data-filter="recents">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Recientes</span>
+                        <span class="pill-count" id="count-recents">0</span>
+                    </button>
+                </div>
+
+                <div class="collapse-controls">
+                    <button type="button" id="btn-collapse-all" class="btn-collapse-all" title="Colapsar todas las categorías">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="4 14 10 14 10 20"></polyline>
+                            <polyline points="20 10 14 10 14 4"></polyline>
+                            <line x1="14" y1="10" x2="21" y2="3"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                        <span>Colapsar todo</span>
+                    </button>
+                    <button type="button" id="btn-expand-all" class="btn-collapse-all" title="Expandir todas las categorías">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                        <span>Expandir todo</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-pills-group">
+                <button type="button" class="filter-pill" data-filter="red-local">
+                    <span class="pill-dot" style="background: #06b6d4;"></span>
+                    <span>Red Local y Radio</span>
+                    <span class="pill-count" data-count-for="red-local">6</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="server-1">
+                    <span class="pill-dot" style="background: #38bdf8;"></span>
+                    <span>Server 1</span>
+                    <span class="pill-count" data-count-for="server-1">5</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="server-2">
+                    <span class="pill-dot" style="background: #10b981;"></span>
+                    <span>Server 2</span>
+                    <span class="pill-count" data-count-for="server-2">7</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="monitoreo">
+                    <span class="pill-dot" style="background: #f59e0b;"></span>
+                    <span>Monitoreo</span>
+                    <span class="pill-count" data-count-for="monitoreo">4</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="ia-audio">
+                    <span class="pill-dot" style="background: #8b5cf6;"></span>
+                    <span>AI Social &amp; Multimedia</span>
+                    <span class="pill-count" data-count-for="ia-audio">7</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="safetypro">
+                    <span class="pill-dot" style="background: #f43f5e;"></span>
+                    <span>SafetyPro Tools</span>
+                    <span class="pill-count" data-count-for="safetypro">6</span>
+                </button>
+                <button type="button" class="filter-pill" data-filter="desarrollo">
+                    <span class="pill-dot" style="background: #a855f7;"></span>
+                    <span>Desarrollo</span>
+                    <span class="pill-count" data-count-for="desarrollo">3</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 3: CUADRÍCULA DE ENLACES ORGANIZADOS POR CATEGORÍA
+             ====================================================================== -->
+        <main id="links-container">
+
+            <!-- SECCIÓN DINÁMICA DE RECIENTES (SE MUESTRA AL ACTIVAR LA PILL "RECIENTES") -->
+            <section id="recents-section" class="recents-section" aria-label="Enlaces visitados recientemente">
+                <div class="category-header">
+                    <div class="category-title-wrap">
+                        <span class="category-dot" style="background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></span>
+                        <h2 class="category-title">Visitados Recientemente (Últimos 8)</h2>
+                    </div>
+                    <div class="category-header-actions">
+                        <span class="category-count" id="recents-section-count">0 visitas</span>
+                        <button type="button" id="btn-clear-recents" class="btn-clear-recents" title="Borrar historial reciente">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                <path d="M10 11v6"></path>
+                                <path d="M14 11v6"></path>
+                            </svg>
+                            <span>Limpiar historial</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="recents-grid" class="cards-grid"></div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 1: RED LOCAL Y RADIO (ALLSTARLINK)
+                 ================================================================== -->
+            <section class="category-section" data-category="red-local">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #06b6d4; box-shadow: 0 0 10px #06b6d4;"></span>
+                        <h2 class="category-title">Red Local y Radio (AllStarLink)</h2>
+                    </div>
+                    <span class="category-count">6 servicios</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- Router Principal -->
+                            <a href="http://192.168.0.1" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="14" width="20" height="6" rx="2"></rect>
+                                        <path d="M6 14v-4"></path>
+                                        <path d="M18 14v-4"></path>
+                                        <path d="M10 10a4 4 0 0 1 4 0"></path>
+                                        <path d="M7 7a8 8 0 0 1 10 0"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Router Principal</div>
+                                        <span class="card-badge">.0.1</span>
+                                    </div>
+                                    <div class="card-desc">Puerta de enlace y Wi-Fi local</div>
+                                </div>
+                            </a>
+
+                            <!-- Allstarlink Web Panel -->
+                            <a href="https://192.168.0.70/asl-web-ui/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+                                        <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+                                        <circle cx="12" cy="12" r="2"></circle>
+                                        <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+                                        <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                                        <line x1="12" y1="14" x2="12" y2="21"></line>
+                                        <line x1="9" y1="21" x2="15" y2="21"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Allstarlink Web Panel</div>
+                                        <span class="card-badge">WebUI</span>
+                                    </div>
+                                    <div class="card-desc">Cockpit, configuración ASL3 y sistema</div>
+                                </div>
+                            </a>
+
+                            <!-- Allstarlink Allmon3 -->
+                            <a href="https://192.168.0.70/allmon3" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="13" rx="2"></rect>
+                                        <path d="M17 7V3"></path>
+                                        <circle cx="7.5" cy="13.5" r="2.5"></circle>
+                                        <line x1="13" y1="11" x2="18" y2="11"></line>
+                                        <line x1="13" y1="15" x2="18" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Allstarlink Allmon3</div>
+                                        <span class="card-badge">Allmon3</span>
+                                    </div>
+                                    <div class="card-desc">Monitor de nodos, enlaces y PTT en vivo</div>
+                                </div>
+                            </a>
+
+                            <!-- Hotspot Grandstream -->
+                            <a href="https://192.168.0.105/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #3b82f6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Hotspot Grandstream</div>
+                                        <span class="card-badge">admin</span>
+                                    </div>
+                                    <div class="card-desc">HotSpot Grandstream</div>
+                                </div>
+                            </a>
+
+                            <!-- Tailscale net -->
+                            <a href="https://console.tailscale.com/admin/machines" target="_blank" rel="noopener" class="link-card" style="--card-accent: #14b8a6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="6" cy="6" r="2.2"></circle>
+                                        <circle cx="18" cy="6" r="2.2"></circle>
+                                        <circle cx="12" cy="12" r="2.5"></circle>
+                                        <circle cx="6" cy="18" r="2.2"></circle>
+                                        <circle cx="18" cy="18" r="2.2"></circle>
+                                        <line x1="7.8" y1="7.8" x2="10.2" y2="10.2"></line>
+                                        <line x1="16.2" y1="7.8" x2="13.8" y2="10.2"></line>
+                                        <line x1="7.8" y1="16.2" x2="10.2" y2="13.8"></line>
+                                        <line x1="16.2" y1="16.2" x2="13.8" y2="13.8"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Tailscale net</div>
+                                        <span class="card-badge">VPN</span>
+                                    </div>
+                                    <div class="card-desc">Red mesh privada, nodos y equipos conectados</div>
+                                </div>
+                            </a>
+
+                            <!-- TeamSpeak 3 Monitor -->
+                            <a href="https://ts3monitor.duckdns.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #2563eb;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path>
+                                        <circle cx="12" cy="13" r="2"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">TeamSpeak 3 Monitor</div>
+                                        <span class="card-badge">TS3</span>
+                                    </div>
+                                    <div class="card-desc">Estado de salas, usuarios y canales TS3</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 2: SERVER 1 — CLOUDCONE
+                 ================================================================== -->
+            <section class="category-section" data-category="server-1">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #38bdf8; box-shadow: 0 0 10px #38bdf8;"></span>
+                        <h2 class="category-title">Server 1 — Cloudcone</h2>
+                    </div>
+                    <span class="category-count">5 servicios</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- CasaOS 1 -->
+                            <a href="https://casa1.hp1crm.org/#/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #0ea5e9;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 10.5L12 3l9 7.5"></path>
+                                        <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"></path>
+                                        <path d="M9.5 16a2.5 2.5 0 0 1 5 0v5h-5v-5z"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">CasaOS 1</div>
+                                        <span class="card-badge">S1</span>
+                                    </div>
+                                    <div class="card-desc">Nube personal y gestor Docker S1</div>
+                                </div>
+                            </a>
+
+                            <!-- Nginx Proxy Manager S1 -->
+                            <a href="https://ngnx.hp1crm.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                                        <path d="M8.5 16V8l7 8V8"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Nginx Proxy Manager</div>
+                                        <span class="card-badge">NPM</span>
+                                    </div>
+                                    <div class="card-desc">Proxy inverso y certificados SSL S1</div>
+                                </div>
+                            </a>
+
+                            <!-- Nextcloud SafetyPro -->
+                            <a href="https://nc.safetypropa.com/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #0284c7;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="4.2"></circle>
+                                        <circle cx="5.2" cy="12" r="2.6"></circle>
+                                        <circle cx="18.8" cy="12" r="2.6"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Nextcloud SafetyPro</div>
+                                        <span class="card-badge">NC</span>
+                                    </div>
+                                    <div class="card-desc">Archivos, oficina y colaboración nube</div>
+                                </div>
+                            </a>
+
+                            <!-- Immich Photos -->
+                            <a href="https://immich.hp1crm.org/photos" target="_blank" rel="noopener" class="link-card" style="--card-accent: #8b5cf6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <line x1="12" y1="3" x2="12" y2="9"></line>
+                                        <line x1="19.8" y1="7.5" x2="14.6" y2="10.5"></line>
+                                        <line x1="19.8" y1="16.5" x2="14.6" y2="13.5"></line>
+                                        <line x1="12" y1="21" x2="12" y2="15"></line>
+                                        <line x1="4.2" y1="16.5" x2="9.4" y2="13.5"></line>
+                                        <line x1="4.2" y1="7.5" x2="9.4" y2="10.5"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Immich Photos</div>
+                                        <span class="card-badge">PHOTOS</span>
+                                    </div>
+                                    <div class="card-desc">Galería inteligente y respaldo de fotos</div>
+                                </div>
+                            </a>
+
+                            <!-- Odoo ERP -->
+                            <a href="https://tc.safetypropa.com/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #d946ef;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="7.5"></circle>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Odoo ERP</div>
+                                        <span class="card-badge">ODOO</span>
+                                    </div>
+                                    <div class="card-desc">Gestión empresarial y CRM SafetyPro</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 3: SERVER 2 — CLOUDCONE
+                 ================================================================== -->
+            <section class="category-section" data-category="server-2">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #10b981; box-shadow: 0 0 10px #10b981;"></span>
+                        <h2 class="category-title">Server 2 — Cloudcone</h2>
+                    </div>
+                    <span class="category-count">7 servicios</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- CasaOS 2 -->
+                            <a href="https://casa2.hp1crm.org/#/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #0ea5e9;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 10.5L12 3l9 7.5"></path>
+                                        <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"></path>
+                                        <path d="M9.5 16a2.5 2.5 0 0 1 5 0v5h-5v-5z"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">CasaOS 2</div>
+                                        <span class="card-badge">S2</span>
+                                    </div>
+                                    <div class="card-desc">Panel principal y contenedores S2</div>
+                                </div>
+                            </a>
+
+                            <!-- Nginx Proxy Manager S2 -->
+                            <a href="http://casa2.hp1crm.org:81/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                                        <path d="M8.5 16V8l7 8V8"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Nginx Proxy Manager S2</div>
+                                        <span class="card-badge">:81</span>
+                                    </div>
+                                    <div class="card-desc">Enrutamiento inverso puerto 81</div>
+                                </div>
+                            </a>
+
+                            <!-- n8n Automatización -->
+                            <a href="https://n8n.safetypropa.com/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f43f5e;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="5" cy="12" r="2.5"></circle>
+                                        <circle cx="19" cy="6" r="2.5"></circle>
+                                        <circle cx="19" cy="18" r="2.5"></circle>
+                                        <path d="M7.5 12h4l3-6h2"></path>
+                                        <path d="M11.5 12l3 6h2"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">n8n Automatización</div>
+                                        <span class="card-badge">N8N</span>
+                                    </div>
+                                    <div class="card-desc">Flujos de trabajo y webhooks AI</div>
+                                </div>
+                            </a>
+
+                            <!-- Nextcloud HP1CRM -->
+                            <a href="https://next.hp1crm.org/apps/dashboard/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #0284c7;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="4.2"></circle>
+                                        <circle cx="5.2" cy="12" r="2.6"></circle>
+                                        <circle cx="18.8" cy="12" r="2.6"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Nextcloud HP1CRM</div>
+                                        <span class="card-badge">NC</span>
+                                    </div>
+                                    <div class="card-desc">Dashboard nube personal HP1CRM</div>
+                                </div>
+                            </a>
+
+                            <!-- Generador QR -->
+                            <a href="https://qr.hp1crm.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                        <path d="M14 14h3v3h-3z"></path>
+                                        <path d="M20 14v3h-3"></path>
+                                        <path d="M14 20h7"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Generador QR</div>
+                                        <span class="card-badge">QR</span>
+                                    </div>
+                                    <div class="card-desc">Creación rápida de códigos QR</div>
+                                </div>
+                            </a>
+
+                            <!-- IT-Tools -->
+                            <a href="https://tools.hp1crm.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f59e0b;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">IT-Tools</div>
+                                        <span class="card-badge">TOOLS</span>
+                                    </div>
+                                    <div class="card-desc">Caja de herramientas para desarrolladores</div>
+                                </div>
+                            </a>
+
+                            <!-- MeTube -->
+                            <a href="https://tube.hp1crm.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #ef4444;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="4"></rect>
+                                        <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor"></polygon>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">MeTube</div>
+                                        <span class="card-badge">TUBE</span>
+                                    </div>
+                                    <div class="card-desc">Descargador web de vídeos y audio</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 4: MONITOREO GEOGRÁFICO Y ALERTAS (PANAMÁ)
+                 ================================================================== -->
+            <section class="category-section" data-category="monitoreo">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #f59e0b; box-shadow: 0 0 10px #f59e0b;"></span>
+                        <h2 class="category-title">Monitoreo Geográfico y Alertas (Panamá)</h2>
+                    </div>
+                    <span class="category-count">4 sistemas</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- Clima Panamá -->
+                            <a href="https://monitor.hp1crm.org/clima-pa/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #0ea5e9;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                                        <path d="M13 13l-2 4h3l-1 4"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Clima Panamá</div>
+                                        <span class="card-badge">CLIMA</span>
+                                    </div>
+                                    <div class="card-desc">Radar meteorológico y pronóstico PA</div>
+                                </div>
+                            </a>
+
+                            <!-- Sismos Panamá -->
+                            <a href="https://apps.hp1crm.org/sismos-pa/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f59e0b;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="2 12 6 12 9 4 13 20 16 9 19 12 22 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Sismos Panamá</div>
+                                        <span class="card-badge">SISMOS</span>
+                                    </div>
+                                    <div class="card-desc">Monitor sísmico regional en tiempo real</div>
+                                </div>
+                            </a>
+
+                            <!-- GeoAlert -->
+                            <a href="https://apps.hp1crm.org/GeoAlert/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">GeoAlert</div>
+                                        <span class="card-badge">GEO</span>
+                                    </div>
+                                    <div class="card-desc">Sistema de alertas georreferenciadas</div>
+                                </div>
+                            </a>
+
+                            <!-- Tsunami Guard -->
+                            <a href="https://apps.hp1crm.org/Tsunami-guard-1/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #3b82f6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 4-2.5 4-2.5"></path>
+                                        <path d="M2 20c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 4-2.5 4-2.5"></path>
+                                        <path d="M4 10c2-4 7-6 11-3-2 1-3 3-2 5"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Tsunami Guard</div>
+                                        <span class="card-badge">TSUNAMI</span>
+                                    </div>
+                                    <div class="card-desc">Vigilancia costera y alertas de oleaje</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 5: AI SOCIAL & MULTIMEDIA
+                 ================================================================== -->
+            <section class="category-section" data-category="ia-audio">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></span>
+                        <h2 class="category-title">AI Social &amp; Multimedia</h2>
+                    </div>
+                    <span class="category-count">7 herramientas</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- IA-Tools -->
+                            <a href="https://ia-tools.duckdns.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #8b5cf6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"></path>
+                                        <path d="M5 3v4"></path>
+                                        <path d="M3 5h4"></path>
+                                        <path d="M19 17v4"></path>
+                                        <path d="M17 19h4"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">IA-Tools</div>
+                                        <span class="card-badge">IA</span>
+                                    </div>
+                                    <div class="card-desc">Suite de herramientas de Inteligencia Artificial</div>
+                                </div>
+                            </a>
+
+                            <!-- VoiceLab Studio -->
+                            <a href="https://apps.hp1crm.org/voicelab-studio/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">VoiceLab Studio</div>
+                                        <span class="card-badge">AUDIO</span>
+                                    </div>
+                                    <div class="card-desc">Síntesis, clonación y laboratorio de voz</div>
+                                </div>
+                            </a>
+
+                            <!-- Script Prompt -->
+                            <a href="https://apps.hp1crm.org/script-prompt/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #a855f7;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10 9 9 9 8 9"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Script Prompt</div>
+                                        <span class="card-badge">SCRIPT</span>
+                                    </div>
+                                    <div class="card-desc">Generador de guiones y prompts para video</div>
+                                </div>
+                            </a>
+
+                            <!-- Social Prompt -->
+                            <a href="https://apps.hp1crm.org/social-prompt/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #ec4899;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="18" cy="5" r="3"></circle>
+                                        <circle cx="6" cy="12" r="3"></circle>
+                                        <circle cx="18" cy="19" r="3"></circle>
+                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Social Prompt</div>
+                                        <span class="card-badge">SOCIAL</span>
+                                    </div>
+                                    <div class="card-desc">Prompts y copies para redes sociales</div>
+                                </div>
+                            </a>
+
+                            <!-- Voiceover Prompt -->
+                            <a href="https://apps.hp1crm.org/voiceover-prompt/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #0ea5e9;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <path d="M2 12h1"></path>
+                                        <path d="M21 12h1"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Voiceover Prompt</div>
+                                        <span class="card-badge">VOZ</span>
+                                    </div>
+                                    <div class="card-desc">Prompts optimizados para locución y doblaje</div>
+                                </div>
+                            </a>
+
+                            <!-- Music Prompt -->
+                            <a href="https://apps.hp1crm.org/music-prompt/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f43f5e;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 18V5l12-2v13"></path>
+                                        <circle cx="6" cy="18" r="3"></circle>
+                                        <circle cx="18" cy="16" r="3"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Music Prompt</div>
+                                        <span class="card-badge">MUSIC</span>
+                                    </div>
+                                    <div class="card-desc">Estudio de prompts para música y audio IA</div>
+                                </div>
+                            </a>
+
+                            <!-- Infographic Prompt -->
+                            <a href="https://apps.hp1crm.org/infographic-prompt/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="8" y1="17" x2="8" y2="11"></line>
+                                        <line x1="12" y1="17" x2="12" y2="7"></line>
+                                        <line x1="16" y1="17" x2="16" y2="13"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Infographic Prompt</div>
+                                        <span class="card-badge">INFO</span>
+                                    </div>
+                                    <div class="card-desc">Diseño de prompts para infografías visuales</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 6: SAFETYPRO TOOLS (SITIOS WEB)
+                 ================================================================== -->
+            <section class="category-section" data-category="safetypro">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #f43f5e; box-shadow: 0 0 10px #f43f5e;"></span>
+                        <h2 class="category-title">SafetyPro Tools</h2>
+                    </div>
+                    <span class="category-count">6 portales</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- SafetyPro Site 1 -->
+                            <a href="https://safetypro.duckdns.org/site1/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="M12 8v8"></path>
+                                        <path d="M10 10l2-2"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">INSTAGRAM CONTENT STUDIO</div>
+                                        <span class="card-badge">SITE 1</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #1</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 2 -->
+                            <a href="https://safetypro.duckdns.org/site2/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <circle cx="12" cy="11" r="2.5"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Technical Researcher</div>
+                                        <span class="card-badge">SITE 2</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #2</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 3 -->
+                            <a href="https://safetypro.duckdns.org/site3/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #3b82f6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="m9 12 2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Microlearning Producer</div>
+                                        <span class="card-badge">SITE 3</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #3</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 4 -->
+                            <a href="https://safetypro.duckdns.org/site4/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #8b5cf6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Instructional Designer</div>
+                                        <span class="card-badge">SITE 4</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #4</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 5 -->
+                            <a href="https://safetypro.duckdns.org/site5/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f59e0b;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Training Cost Calculator</div>
+                                        <span class="card-badge">SITE 5</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #5</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 6 -->
+                            <a href="https://safetypro.duckdns.org/site6/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f43f5e;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <polygon points="12 8 13.5 11 16.5 11.5 14.2 13.5 14.8 16.5 12 15 9.2 16.5 9.8 13.5 7.5 11.5 10.5 11 12 8"></polygon>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Visual Director</div>
+                                        <span class="card-badge">SITE 6</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #6</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 7: DESARROLLO Y PORTALES PRINCIPALES
+                 ================================================================== -->
+            <section class="category-section" data-category="desarrollo">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #a855f7; box-shadow: 0 0 10px #a855f7;"></span>
+                        <h2 class="category-title">Desarrollo y Portales</h2>
+                    </div>
+                    <span class="category-count">3 enlaces</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- GitHub HP1CRM -->
+                            <a href="https://github.com/hp1crmserver" target="_blank" rel="noopener" class="link-card" style="--card-accent: #94a3b8;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">GitHub HP1CRM</div>
+                                        <span class="card-badge">GIT</span>
+                                    </div>
+                                    <div class="card-desc">Repositorios y código fuente hp1crmserver</div>
+                                </div>
+                            </a>
+
+                            <!-- Apps HP1CRM -->
+                            <a href="https://apps.hp1crm.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Apps HP1CRM</div>
+                                        <span class="card-badge">APPS</span>
+                                    </div>
+                                    <div class="card-desc">Índice general de aplicaciones HP1CRM</div>
+                                </div>
+                            </a>
+
+                            <!-- Apps SafetyPro -->
+                            <a href="https://apps.safetypropa.com/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="M9 12h6"></path>
+                                        <path d="M12 9v6"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Apps SafetyPro</div>
+                                        <span class="card-badge">PRO</span>
+                                    </div>
+                                    <div class="card-desc">Ecosistema de aplicaciones SafetyPro PA</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ======================================================================
+             ESTADO VACÍO CONTEXTUAL (FAVORITOS, RECIENTES O BÚSQUEDA)
+             ====================================================================== -->
+        <div id="empty-state" class="empty-state" role="status" aria-live="polite">
+            <div class="empty-icon-wrap" id="empty-icon"></div>
+            <h3 class="empty-title" id="empty-title">Sin resultados</h3>
+            <p class="empty-desc" id="empty-desc">No se encontraron coincidencias.</p>
+            <div class="empty-actions" id="empty-actions"></div>
+        </div>
+
+        <!-- ======================================================================
+             PIE DE PÁGINA
+             ====================================================================== -->
+        <footer class="footer">
+            <p>HomeHub Panel v3.0 &bull; HP1CRM &amp; SafetyPro Infrastructure &bull; Despliegue Local 100% Autónomo</p>
+        </footer>
+    </div>
+
+    <!-- Botón flotante "Volver arriba" -->
+    <button type="button" id="back-to-top" class="back-to-top" title="Volver arriba" aria-label="Volver arriba">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- ==========================================================================
+         JAVASCRIPT EMBEBIDO (v2.5: PALETA DUAL, COLAPSABLES, FAVORITOS, RECIENTES)
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ----------------------------------------------------------------------
+               1. RELOJ DIGITAL EN TIEMPO REAL, FECHA Y SALUDO DINÁMICO
+               ---------------------------------------------------------------------- */
+            const clockTimeEl = document.getElementById('clock-time');
+            const clockDateEl = document.getElementById('clock-date');
+            const greetingEl  = document.getElementById('greeting-text');
+
+            function updateClockAndGreeting() {
+                const now = new Date();
+                const hours = now.getHours();
+
+                clockTimeEl.textContent = now.toLocaleTimeString('es-ES', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                });
+
+                clockDateEl.textContent = now.toLocaleDateString('es-ES', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                let greeting = '¡Hola! Bienvenido a tu centro de control';
+                if (hours >= 5 && hours < 12) {
+                    greeting = 'Buenos días, infraestructura lista y operativa';
+                } else if (hours >= 12 && hours < 19) {
+                    greeting = 'Buenas tardes, servidores y nodos bajo control';
+                } else {
+                    greeting = 'Buenas noches, monitoreo activo en modo oscuro';
+                }
+                greetingEl.textContent = greeting;
+            }
+
+            updateClockAndGreeting();
+            setInterval(updateClockAndGreeting, 1000);
+
+            /* ----------------------------------------------------------------------
+               2. TEMA CLARO / OSCURO + PERSONALIZADOR DE COLORES POR MODO
+               ---------------------------------------------------------------------- */
+            const THEME_KEY   = 'homehub-theme';
+            const PALETTE_KEY = 'homehub-custom-palettes-v25';
+
+            const DEFAULT_PALETTES = {
+                dark: {
+                    primary: '#06b6d4',
+                    secondary: '#10b981',
+                    bg: '#0f172a',
+                    card: '#1e293b'
+                },
+                light: {
+                    primary: '#0891b2',
+                    secondary: '#059669',
+                    bg: '#f1f5f9',
+                    card: '#ffffff'
+                }
+            };
+
+            const PRESETS = {
+                dark: [
+                    { name: 'Cian & Esmeralda', primary: '#06b6d4', secondary: '#10b981', bg: '#0f172a', card: '#1e293b' },
+                    { name: 'Azul & Índigo',    primary: '#3b82f6', secondary: '#6366f1', bg: '#0b1120', card: '#172033' },
+                    { name: 'Ámbar & Rosa',     primary: '#f59e0b', secondary: '#f43f5e', bg: '#141118', card: '#221c29' },
+                    { name: 'Violeta & Fucsia', primary: '#8b5cf6', secondary: '#d946ef', bg: '#110e1c', card: '#1e1930' },
+                    { name: 'Esmeralda Puro',   primary: '#10b981', secondary: '#14b8a6', bg: '#0a1614', card: '#132623' }
+                ],
+                light: [
+                    { name: 'Cian & Esmeralda', primary: '#0891b2', secondary: '#059669', bg: '#f1f5f9', card: '#ffffff' },
+                    { name: 'Azul & Índigo',    primary: '#2563eb', secondary: '#4f46e5', bg: '#eff6ff', card: '#ffffff' },
+                    { name: 'Ámbar & Rosa',     primary: '#d97706', secondary: '#e11d48', bg: '#fffbeb', card: '#ffffff' },
+                    { name: 'Violeta & Fucsia', primary: '#7c3aed', secondary: '#c026d3', bg: '#f5f3ff', card: '#ffffff' },
+                    { name: 'Esmeralda Puro',   primary: '#059669', secondary: '#0d9488', bg: '#ecfdf5', card: '#ffffff' }
+                ]
+            };
+
+            function loadCustomPalettes() {
+                try {
+                    const raw = localStorage.getItem(PALETTE_KEY);
+                    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_PALETTES));
+                    const parsed = JSON.parse(raw);
+                    return {
+                        dark:  { ...DEFAULT_PALETTES.dark,  ...(parsed.dark  || {}) },
+                        light: { ...DEFAULT_PALETTES.light, ...(parsed.light || {}) }
+                    };
+                } catch (e) {
+                    return JSON.parse(JSON.stringify(DEFAULT_PALETTES));
+                }
+            }
+
+            function saveCustomPalettes() {
+                try {
+                    localStorage.setItem(PALETTE_KEY, JSON.stringify(customPalettes));
+                } catch (e) {}
+            }
+
+            function hexToRgba(hex, alpha) {
+                const clean = hex.replace('#', '');
+                const num = parseInt(clean, 16);
+                const r = (num >> 16) & 255;
+                const g = (num >> 8) & 255;
+                const b = num & 255;
+                return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            }
+
+            function shiftHexBrightness(hex, amount) {
+                const clean = hex.replace('#', '');
+                const num = parseInt(clean, 16);
+                const r = Math.min(255, Math.max(0, ((num >> 16) & 255) + amount));
+                const g = Math.min(255, Math.max(0, ((num >> 8) & 255) + amount));
+                const b = Math.min(255, Math.max(0, (num & 255) + amount));
+                return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+            }
+
+            let customPalettes = loadCustomPalettes();
+
+            const themeToggleBtn   = document.getElementById('theme-toggle');
+            const iconSun          = document.getElementById('icon-sun');
+            const iconMoon         = document.getElementById('icon-moon');
+            const htmlEl           = document.documentElement;
+
+            const paletteToggleBtn = document.getElementById('palette-toggle');
+            const palettePopover   = document.getElementById('palette-popover');
+            const paletteCloseBtn  = document.getElementById('palette-close');
+            const paletteModeLabel = document.getElementById('palette-mode-label');
+            const paletteModeHint  = document.getElementById('palette-mode-hint');
+            const presetsGrid      = document.getElementById('presets-grid');
+            const pickerPrimary    = document.getElementById('picker-primary');
+            const pickerSecondary  = document.getElementById('picker-secondary');
+            const pickerBg         = document.getElementById('picker-bg');
+            const pickerCard       = document.getElementById('picker-card');
+            const btnResetColors   = document.getElementById('btn-reset-colors');
+
+            function renderPresetsForMode(mode) {
+                presetsGrid.innerHTML = '';
+                PRESETS[mode].forEach(preset => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'preset-swatch';
+                    btn.title = preset.name;
+                    btn.style.background = `linear-gradient(135deg, ${preset.primary} 0%, ${preset.secondary} 55%, ${preset.bg} 100%)`;
+                    btn.addEventListener('click', () => {
+                        customPalettes[mode] = {
+                            primary: preset.primary,
+                            secondary: preset.secondary,
+                            bg: preset.bg,
+                            card: preset.card
+                        };
+                        saveCustomPalettes();
+                        applyPaletteForMode(mode);
+                    });
+                    presetsGrid.appendChild(btn);
+                });
+            }
+
+            function applyPaletteForMode(mode) {
+                const pal = customPalettes[mode];
+                const isDark = mode === 'dark';
+
+                htmlEl.style.setProperty('--accent-primary', pal.primary);
+                htmlEl.style.setProperty('--accent-secondary', pal.secondary);
+                htmlEl.style.setProperty('--accent-cyan', pal.primary);
+                htmlEl.style.setProperty('--accent-emerald', pal.secondary);
+
+                htmlEl.style.setProperty('--bg-primary', pal.bg);
+                htmlEl.style.setProperty('--bg-gradient-1', shiftHexBrightness(pal.bg, isDark ? -8 : -14));
+                htmlEl.style.setProperty('--bg-gradient-2', shiftHexBrightness(pal.bg, isDark ? 14 : 6));
+
+                htmlEl.style.setProperty('--card-bg', hexToRgba(pal.card, isDark ? 0.68 : 0.86));
+                htmlEl.style.setProperty('--card-bg-hover', hexToRgba(pal.card, isDark ? 0.94 : 0.99));
+                htmlEl.style.setProperty('--card-border-hover', hexToRgba(pal.primary, 0.52));
+                htmlEl.style.setProperty('--shadow-hover', `0 14px 36px -6px ${hexToRgba(pal.primary, 0.24)}`);
+
+                htmlEl.style.setProperty('--mark-bg', hexToRgba(pal.primary, isDark ? 0.28 : 0.2));
+                htmlEl.style.setProperty('--mark-text', isDark ? shiftHexBrightness(pal.primary, 55) : shiftHexBrightness(pal.primary, -35));
+                htmlEl.style.setProperty('--mark-border', hexToRgba(pal.primary, 0.45));
+
+                htmlEl.style.setProperty('--scrollbar-track', shiftHexBrightness(pal.bg, isDark ? -6 : -12));
+
+                const metaThemeColor = document.getElementById('meta-theme-color');
+                if (metaThemeColor) {
+                    metaThemeColor.setAttribute('content', isDark ? pal.bg : pal.primary);
+                }
+
+                // Sincronizar inputs del popover
+                pickerPrimary.value   = pal.primary;
+                pickerSecondary.value = pal.secondary;
+                pickerBg.value        = pal.bg;
+                pickerCard.value      = pal.card;
+
+                if (paletteModeLabel) {
+                    paletteModeLabel.textContent = isDark ? 'Oscuro' : 'Claro';
+                }
+                if (paletteModeHint) {
+                    paletteModeHint.textContent = isDark ? 'Modo Oscuro' : 'Modo Claro';
+                }
+
+                if (typeof refreshPwaManifest === 'function') {
+                    refreshPwaManifest(mode);
+                }
+            }
+
+            function applyTheme(theme) {
+                const mode = theme === 'light' ? 'light' : 'dark';
+                htmlEl.setAttribute('data-theme', mode);
+                try {
+                    localStorage.setItem(THEME_KEY, mode);
+                } catch (e) {}
+
+                if (iconSun && iconMoon) {
+                    if (mode === 'light') {
+                        iconSun.style.display = 'none';
+                        iconMoon.style.display = 'block';
+                    } else {
+                        iconSun.style.display = 'block';
+                        iconMoon.style.display = 'none';
+                    }
+                }
+
+                renderPresetsForMode(mode);
+                applyPaletteForMode(mode);
+            }
+
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+
+            /* ----------------------------------------------------------------------
+               2B. SOPORTE PWA COMPLETO (MANIFEST BLOB + SERVICE WORKER + INSTALAR)
+               ---------------------------------------------------------------------- */
+            const installAppBtn   = document.getElementById('install-app-btn');
+            const installAppLabel = document.getElementById('install-app-label');
+            const pwaGuideBanner  = document.getElementById('pwa-guide-banner');
+            const pwaGuideText    = document.getElementById('pwa-guide-text');
+            const pwaGuideClose   = document.getElementById('pwa-guide-close');
+            const manifestLinkEl  = document.getElementById('pwa-manifest-link');
+            const appleIconEl     = document.getElementById('apple-touch-icon');
+
+            let deferredInstallPrompt = null;
+            let currentManifestBlobUrl = null;
+
+            function generatePngIconDataUrl(size, primaryColor, secondaryColor) {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return null;
+
+                    const radius = Math.round(size * 0.23);
+                    const grad = ctx.createLinearGradient(0, 0, size, size);
+                    grad.addColorStop(0, primaryColor || '#06b6d4');
+                    grad.addColorStop(1, secondaryColor || '#10b981');
+
+                    ctx.beginPath();
+                    ctx.moveTo(radius, 0);
+                    ctx.lineTo(size - radius, 0);
+                    ctx.quadraticCurveTo(size, 0, size, radius);
+                    ctx.lineTo(size, size - radius);
+                    ctx.quadraticCurveTo(size, size, size - radius, size);
+                    ctx.lineTo(radius, size);
+                    ctx.quadraticCurveTo(0, size, 0, size - radius);
+                    ctx.lineTo(0, radius);
+                    ctx.quadraticCurveTo(0, 0, radius, 0);
+                    ctx.closePath();
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+
+                    const pad = size * 0.21;
+                    const gap = size * 0.065;
+                    const cell = (size - pad * 2 - gap) / 2;
+                    const cellRadius = Math.max(3, Math.round(cell * 0.24));
+                    const lineW = Math.max(2.5, Math.round(size * 0.062));
+
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = lineW;
+
+                    const coords = [
+                        [pad, pad],
+                        [pad + cell + gap, pad],
+                        [pad, pad + cell + gap],
+                        [pad + cell + gap, pad + cell + gap]
+                    ];
+
+                    coords.forEach(([x, y]) => {
+                        ctx.beginPath();
+                        ctx.moveTo(x + cellRadius, y);
+                        ctx.lineTo(x + cell - cellRadius, y);
+                        ctx.quadraticCurveTo(x + cell, y, x + cell, y + cellRadius);
+                        ctx.lineTo(x + cell, y + cell - cellRadius);
+                        ctx.quadraticCurveTo(x + cell, y + cell, x + cell - cellRadius, y + cell);
+                        ctx.lineTo(x + cellRadius, y + cell);
+                        ctx.quadraticCurveTo(x, y + cell, x, y + cell - cellRadius);
+                        ctx.lineTo(x, y + cellRadius);
+                        ctx.quadraticCurveTo(x, y, x + cellRadius, y);
+                        ctx.closePath();
+                        ctx.stroke();
+                    });
+
+                    return canvas.toDataURL('image/png');
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function buildSvgIconDataUri(size, primaryColor, secondaryColor) {
+                const c1 = encodeURIComponent(primaryColor || '#06b6d4');
+                const c2 = encodeURIComponent(secondaryColor || '#10b981');
+                const rx = Math.round(size * 0.23);
+                const pad = Math.round(size * 0.21);
+                const gap = Math.round(size * 0.065);
+                const cell = Math.round((size - pad * 2 - gap) / 2);
+                const cellRx = Math.max(3, Math.round(cell * 0.24));
+                const sw = Math.max(2.5, Number((size * 0.062).toFixed(1)));
+
+                return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}' viewBox='0 0 ${size} ${size}'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='${c1}'/%3E%3Cstop offset='100%25' stop-color='${c2}'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='${size}' height='${size}' rx='${rx}' fill='url(%23g)'/%3E%3Crect x='${pad}' y='${pad}' width='${cell}' height='${cell}' rx='${cellRx}' fill='none' stroke='%23ffffff' stroke-width='${sw}'/%3E%3Crect x='${pad + cell + gap}' y='${pad}' width='${cell}' height='${cell}' rx='${cellRx}' fill='none' stroke='%23ffffff' stroke-width='${sw}'/%3E%3Crect x='${pad + cell + gap}' y='${pad + cell + gap}' width='${cell}' height='${cell}' rx='${cellRx}' fill='none' stroke='%23ffffff' stroke-width='${sw}'/%3E%3Crect x='${pad}' y='${pad + cell + gap}' width='${cell}' height='${cell}' rx='${cellRx}' fill='none' stroke='%23ffffff' stroke-width='${sw}'/%3E%3C/svg%3E`;
+            }
+
+            function refreshPwaManifest(mode) {
+                try {
+                    const pal = customPalettes[mode] || DEFAULT_PALETTES[mode] || DEFAULT_PALETTES.dark;
+                    const isDark = mode === 'dark';
+                    const bgColor = pal.bg;
+                    const themeColor = isDark ? pal.bg : pal.primary;
+
+                    const png192 = generatePngIconDataUrl(192, pal.primary, pal.secondary);
+                    const png512 = generatePngIconDataUrl(512, pal.primary, pal.secondary);
+                    const svg192 = buildSvgIconDataUri(192, pal.primary, pal.secondary);
+                    const svg512 = buildSvgIconDataUri(512, pal.primary, pal.secondary);
+                    const apple180 = png192 || buildSvgIconDataUri(180, pal.primary, pal.secondary);
+
+                    if (appleIconEl && apple180) {
+                        appleIconEl.setAttribute('href', apple180);
+                    }
+
+                    const icons = [];
+                    if (png192) {
+                        icons.push({ src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
+                    }
+                    if (png512) {
+                        icons.push({ src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+                    }
+                    icons.push({ src: svg192, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' });
+                    icons.push({ src: svg512, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' });
+
+                    const startUrl = (window.location && window.location.href && window.location.protocol !== 'blob:')
+                        ? window.location.href
+                        : './';
+
+                    const manifestData = {
+                        name: 'HomeHub Panel',
+                        short_name: 'HomeHub',
+                        version: '3.0',
+                        description: 'Centro de control local y nube para servicios, redes, radio AllStarLink y herramientas.',
+                        start_url: startUrl,
+                        scope: './',
+                        display: 'standalone',
+                        orientation: 'any',
+                        background_color: bgColor,
+                        theme_color: themeColor,
+                        icons
+                    };
+
+                    if (currentManifestBlobUrl) {
+                        URL.revokeObjectURL(currentManifestBlobUrl);
+                        currentManifestBlobUrl = null;
+                    }
+
+                    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                    currentManifestBlobUrl = URL.createObjectURL(manifestBlob);
+                    if (manifestLinkEl) {
+                        manifestLinkEl.setAttribute('href', currentManifestBlobUrl);
+                    }
+                } catch (e) {
+                    // Resiliente en entornos que restringen Blob URLs para manifests
+                }
+            }
+
+            function registerDynamicServiceWorker() {
+                try {
+                    const isSecureContextOrigin =
+                        window.isSecureContext ||
+                        window.location.hostname === 'localhost' ||
+                        window.location.hostname === '127.0.0.1';
+
+                    if (!('serviceWorker' in navigator) || !isSecureContextOrigin || window.location.protocol === 'file:') {
+                        return;
+                    }
+
+                    const swCode = `
+                        const CACHE_NAME = 'homehub-panel-v3-0';
+
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                            event.waitUntil(
+                                caches.open(CACHE_NAME).then((cache) => {
+                                    const scopeUrl = self.registration && self.registration.scope ? self.registration.scope : '/';
+                                    return cache.add(new Request(scopeUrl, { cache: 'reload' })).catch(() => {});
+                                })
+                            );
+                        });
+
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(
+                                caches.keys().then((keys) =>
+                                    Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                                ).then(() => self.clients.claim())
+                            );
+                        });
+
+                        self.addEventListener('fetch', (event) => {
+                            if (event.request.method !== 'GET') return;
+                            const reqUrl = new URL(event.request.url);
+                            if (reqUrl.origin !== self.location.origin) return;
+
+                            // Cache-first con actualización en segundo plano (stale-while-revalidate)
+                            event.respondWith(
+                                caches.open(CACHE_NAME).then((cache) =>
+                                    cache.match(event.request).then((cachedResponse) => {
+                                        const networkFetch = fetch(event.request)
+                                            .then((networkResponse) => {
+                                                if (networkResponse && networkResponse.status === 200) {
+                                                    cache.put(event.request, networkResponse.clone()).catch(() => {});
+                                                }
+                                                return networkResponse;
+                                            })
+                                            .catch(() => cachedResponse);
+
+                                        return cachedResponse || networkFetch;
+                                    })
+                                )
+                            );
+                        });
+                    `;
+
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swBlobUrl = URL.createObjectURL(swBlob);
+
+                    navigator.serviceWorker.register(swBlobUrl)
+                        .then((reg) => {
+                            reg.addEventListener('updatefound', () => {
+                                const installing = reg.installing;
+                                if (installing) {
+                                    installing.addEventListener('statechange', () => {
+                                        if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                                            // Nueva versión lista en caché
+                                        }
+                                    });
+                                }
+                            });
+                        })
+                        .catch(() => {
+                            // Fallback silencioso en sandbox o entornos que bloquean Blob Service Workers
+                        })
+                        .finally(() => {
+                            setTimeout(() => {
+                                try { URL.revokeObjectURL(swBlobUrl); } catch (e) {}
+                            }, 5000);
+                        });
+                } catch (e) {
+                    // Fallback resiliente ante restricciones del entorno
+                }
+            }
+
+            function isRunningStandalone() {
+                return (
+                    window.matchMedia('(display-mode: standalone)').matches ||
+                    window.matchMedia('(display-mode: fullscreen)').matches ||
+                    window.navigator.standalone === true
+                );
+            }
+
+            function updateInstallButtonState() {
+                if (!installAppBtn || !installAppLabel) return;
+                if (isRunningStandalone()) {
+                    installAppBtn.classList.add('installed');
+                    installAppLabel.textContent = 'App Instalada';
+                    installAppBtn.title = 'HomeHub Panel ya se ejecuta en modo aplicación';
+                } else if (deferredInstallPrompt) {
+                    installAppBtn.classList.remove('installed');
+                    installAppLabel.textContent = 'Instalar App';
+                    installAppBtn.title = 'Instalar HomeHub Panel en tu dispositivo';
+                } else {
+                    installAppBtn.classList.remove('installed');
+                    installAppLabel.textContent = 'Instalar App';
+                    installAppBtn.title = 'Ver cómo instalar HomeHub Panel';
+                }
+            }
+
+            function showPwaGuide(customMessageHtml) {
+                if (!pwaGuideBanner) return;
+                if (customMessageHtml && pwaGuideText) {
+                    pwaGuideText.innerHTML = customMessageHtml;
+                }
+                pwaGuideBanner.classList.add('open');
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                updateInstallButtonState();
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                updateInstallButtonState();
+                if (pwaGuideBanner) {
+                    pwaGuideBanner.classList.remove('open');
+                }
+            });
+
+            if (window.matchMedia) {
+                const mqStandalone = window.matchMedia('(display-mode: standalone)');
+                if (mqStandalone.addEventListener) {
+                    mqStandalone.addEventListener('change', updateInstallButtonState);
+                }
+            }
+
+            if (installAppBtn) {
+                installAppBtn.addEventListener('click', async () => {
+                    if (isRunningStandalone()) {
+                        showPwaGuide(
+                            '<strong>HomeHub Panel v3.0 ya está instalado:</strong> Estás utilizando el panel en ventana independiente (<em>standalone</em>) con caché local activo.'
+                        );
+                        return;
+                    }
+
+                    if (deferredInstallPrompt) {
+                        try {
+                            deferredInstallPrompt.prompt();
+                            await deferredInstallPrompt.userChoice;
+                        } catch (e) {
+                            showPwaGuide();
+                        } finally {
+                            deferredInstallPrompt = null;
+                            updateInstallButtonState();
+                        }
+                        return;
+                    }
+
+                    const isFileProtocol = window.location.protocol === 'file:';
+                    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+                    if (isIos) {
+                        showPwaGuide(
+                            '<strong>Instalar en iPhone / iPad:</strong> Pulsa el botón <strong>Compartir</strong> en Safari y selecciona <em>"Añadir a pantalla de inicio"</em> para abrir HomeHub Panel como app.'
+                        );
+                    } else if (isFileProtocol) {
+                        showPwaGuide(
+                            '<strong>Modo archivo local (<code>file://</code>):</strong> Puedes añadir un acceso directo desde el menú del navegador (<strong>⋮</strong>). Para activar el <em>Service Worker</em> y el instalador PWA completo, abre el panel desde un servidor local (ej. <code>http://localhost</code> o <code>http://127.0.0.1</code>).'
+                        );
+                    } else {
+                        showPwaGuide(
+                            '<strong>Instalar HomeHub Panel:</strong> Si no aparece el cuadro automático del navegador, abre el menú (<strong>⋮</strong>) y elige <em>"Instalar HomeHub Panel"</em> o <em>"Crear acceso directo..."</em>.'
+                        );
+                    }
+                });
+            }
+
+            if (pwaGuideClose && pwaGuideBanner) {
+                pwaGuideClose.addEventListener('click', () => {
+                    pwaGuideBanner.classList.remove('open');
+                });
+            }
+
+            applyTheme(savedTheme);
+            registerDynamicServiceWorker();
+            updateInstallButtonState();
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlEl.getAttribute('data-theme');
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+
+            // Eventos de los selectores de color en vivo
+            function handlePickerChange() {
+                const mode = htmlEl.getAttribute('data-theme') || 'dark';
+                customPalettes[mode] = {
+                    primary: pickerPrimary.value,
+                    secondary: pickerSecondary.value,
+                    bg: pickerBg.value,
+                    card: pickerCard.value
+                };
+                saveCustomPalettes();
+                applyPaletteForMode(mode);
+            }
+
+            [pickerPrimary, pickerSecondary, pickerBg, pickerCard].forEach(picker => {
+                picker.addEventListener('input', handlePickerChange);
+            });
+
+            btnResetColors.addEventListener('click', () => {
+                const mode = htmlEl.getAttribute('data-theme') || 'dark';
+                customPalettes[mode] = { ...DEFAULT_PALETTES[mode] };
+                saveCustomPalettes();
+                applyPaletteForMode(mode);
+            });
+
+            // Abrir / Cerrar popover de paleta
+            paletteToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = palettePopover.classList.toggle('open');
+                paletteToggleBtn.classList.toggle('active', isOpen);
+            });
+
+            paletteCloseBtn.addEventListener('click', () => {
+                palettePopover.classList.remove('open');
+                paletteToggleBtn.classList.remove('active');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!palettePopover.contains(e.target) && !paletteToggleBtn.contains(e.target)) {
+                    palettePopover.classList.remove('open');
+                    paletteToggleBtn.classList.remove('active');
+                }
+            });
+
+            /* ----------------------------------------------------------------------
+               3. CATEGORÍAS AUTOCOLAPSABLES CON PERSISTENCIA EN LOCALSTORAGE
+               ---------------------------------------------------------------------- */
+            const COLLAPSED_KEY = 'homehub-collapsed-categories-v25';
+            const categories    = document.querySelectorAll('.category-section');
+
+            function loadCollapsedSet() {
+                try {
+                    const raw = localStorage.getItem(COLLAPSED_KEY);
+                    const arr = raw ? JSON.parse(raw) : [];
+                    return new Set(Array.isArray(arr) ? arr : []);
+                } catch (e) {
+                    return new Set();
+                }
+            }
+
+            function saveCollapsedSet(set) {
+                try {
+                    localStorage.setItem(COLLAPSED_KEY, JSON.stringify(Array.from(set)));
+                } catch (e) {}
+            }
+
+            const collapsedCategories = loadCollapsedSet();
+
+            function setCategoryCollapsed(section, collapsed, persist = true) {
+                const catKey = section.getAttribute('data-category');
+                const header = section.querySelector('.category-header');
+                section.classList.toggle('collapsed', collapsed);
+                if (header) {
+                    header.setAttribute('aria-expanded', String(!collapsed));
+                }
+                if (persist && catKey) {
+                    if (collapsed) {
+                        collapsedCategories.add(catKey);
+                    } else {
+                        collapsedCategories.delete(catKey);
+                    }
+                    saveCollapsedSet(collapsedCategories);
+                }
+            }
+
+            categories.forEach(section => {
+                const catKey = section.getAttribute('data-category');
+                const header = section.querySelector('.category-header');
+
+                if (collapsedCategories.has(catKey)) {
+                    setCategoryCollapsed(section, true, false);
+                }
+
+                header.addEventListener('click', () => {
+                    const willCollapse = !section.classList.contains('collapsed');
+                    setCategoryCollapsed(section, willCollapse, true);
+                });
+
+                header.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const willCollapse = !section.classList.contains('collapsed');
+                        setCategoryCollapsed(section, willCollapse, true);
+                    }
+                });
+            });
+
+            document.getElementById('btn-collapse-all').addEventListener('click', () => {
+                categories.forEach(sec => setCategoryCollapsed(sec, true, true));
+            });
+
+            document.getElementById('btn-expand-all').addEventListener('click', () => {
+                categories.forEach(sec => setCategoryCollapsed(sec, false, true));
+            });
+
+            /* ----------------------------------------------------------------------
+               4. ESTADO PERSISTENTE: FAVORITOS Y RECIENTES (LOCALSTORAGE)
+               ---------------------------------------------------------------------- */
+            const FAVORITES_KEY = 'homehub-favorites';
+            const RECENTS_KEY   = 'homehub-recents-v25';
+            const MAX_RECENTS   = 8;
+
+            function loadStorageArray(key) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveStorageArray(key, arr) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(arr));
+                } catch (e) {}
+            }
+
+            let favorites = loadStorageArray(FAVORITES_KEY);
+            let recents   = loadStorageArray(RECENTS_KEY);
+
+            // Migrar historial antiguo si venía como array de strings
+            if (recents.length > 0 && typeof recents[0] === 'string') {
+                recents = recents.map(id => ({ id, ts: Date.now() }));
+            }
+
+            function formatRelativeTime(timestamp) {
+                if (!timestamp) return 'Visitado recientemente';
+                const diffSec = Math.max(1, Math.floor((Date.now() - timestamp) / 1000));
+                if (diffSec < 60) return 'Hace unos segundos';
+                const diffMin = Math.floor(diffSec / 60);
+                if (diffMin < 60) return `Hace ${diffMin} min`;
+                const diffHr = Math.floor(diffMin / 60);
+                if (diffHr < 24) return `Hace ${diffHr} h`;
+                const diffDay = Math.floor(diffHr / 24);
+                return `Hace ${diffDay} d`;
+            }
+
+            /* ----------------------------------------------------------------------
+               5. INICIALIZACIÓN DE TARJETAS, BOTÓN ESTRELLA E ID ÚNICO
+               ---------------------------------------------------------------------- */
+            const originalCards = Array.from(document.querySelectorAll('.category-section .link-card'));
+            const cardRegistry  = new Map();
+
+            const starSvg = `
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+            `;
+
+            function createFavButton(cardId) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'fav-btn' + (favorites.includes(cardId) ? ' is-fav' : '');
+                btn.setAttribute('aria-label', 'Marcar como favorito');
+                btn.title = favorites.includes(cardId) ? 'Quitar de favoritos' : 'Añadir a favoritos';
+                btn.innerHTML = starSvg;
+
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleFavorite(cardId);
+                });
+
+                return btn;
+            }
+
+            originalCards.forEach((card, index) => {
+                const titleEl = card.querySelector('.card-title');
+                const descEl  = card.querySelector('.card-desc');
+                const topRow  = card.querySelector('.card-top-row');
+                const badgeEl = card.querySelector('.card-badge');
+
+                const origTitle = titleEl.textContent.trim();
+                const origDesc  = descEl.textContent.trim();
+                const href      = card.getAttribute('href') || '';
+                const cardId    = `${href}::${origTitle}`;
+
+                card.dataset.cardId    = cardId;
+                card.dataset.origTitle = origTitle;
+                card.dataset.origDesc  = origDesc;
+                card.dataset.order     = index;
+
+                const metaWrap = document.createElement('div');
+                metaWrap.className = 'card-meta-actions';
+                if (badgeEl) {
+                    metaWrap.appendChild(badgeEl);
+                }
+                metaWrap.appendChild(createFavButton(cardId));
+                topRow.appendChild(metaWrap);
+
+                card.addEventListener('click', () => {
+                    recordRecentVisit(cardId);
+                });
+
+                cardRegistry.set(cardId, card);
+            });
+
+            favorites = favorites.filter(id => cardRegistry.has(id));
+            recents   = recents.filter(item => item && cardRegistry.has(item.id));
+            saveStorageArray(FAVORITES_KEY, favorites);
+            saveStorageArray(RECENTS_KEY, recents);
+
+            function syncAllStarButtons() {
+                document.querySelectorAll('.link-card').forEach(card => {
+                    const id = card.dataset.cardId;
+                    const btn = card.querySelector('.fav-btn');
+                    if (!btn) return;
+                    const isFav = favorites.includes(id);
+                    btn.classList.toggle('is-fav', isFav);
+                    btn.title = isFav ? 'Quitar de favoritos' : 'Añadir a favoritos';
+                });
+                const favCountEl = document.getElementById('count-favorites');
+                if (favCountEl) favCountEl.textContent = favorites.length;
+            }
+
+            function toggleFavorite(cardId) {
+                const idx = favorites.indexOf(cardId);
+                if (idx === -1) {
+                    favorites.push(cardId);
+                } else {
+                    favorites.splice(idx, 1);
+                }
+                saveStorageArray(FAVORITES_KEY, favorites);
+                syncAllStarButtons();
+                applyFilters();
+            }
+
+            function recordRecentVisit(cardId) {
+                recents = [{ id: cardId, ts: Date.now() }, ...recents.filter(item => item.id !== cardId)].slice(0, MAX_RECENTS);
+                saveStorageArray(RECENTS_KEY, recents);
+                updateRecentsCounter();
+                if (activeCategory === 'recents') {
+                    applyFilters();
+                }
+            }
+
+            function updateRecentsCounter() {
+                const recCountEl = document.getElementById('count-recents');
+                if (recCountEl) recCountEl.textContent = recents.length;
+            }
+
+            syncAllStarButtons();
+            updateRecentsCounter();
+
+            /* ----------------------------------------------------------------------
+               6. RESALTADO SEGURO DE COINCIDENCIAS CON <mark>
+               ---------------------------------------------------------------------- */
+            function escapeRegExp(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function applyHighlightToElement(element, originalText, query) {
+                if (!query) {
+                    element.textContent = originalText;
+                    return;
+                }
+                const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+                const parts = originalText.split(regex);
+                element.textContent = '';
+
+                parts.forEach(part => {
+                    if (!part) return;
+                    if (part.toLowerCase() === query.toLowerCase()) {
+                        const mark = document.createElement('mark');
+                        mark.className = 'search-highlight';
+                        mark.textContent = part;
+                        element.appendChild(mark);
+                    } else {
+                        element.appendChild(document.createTextNode(part));
+                    }
+                });
+            }
+
+            /* ----------------------------------------------------------------------
+               7. FILTROS COMBINADOS, VISTA RECIENTES Y ESTADO VACÍO CONTEXTUAL
+               ---------------------------------------------------------------------- */
+            const searchForm          = document.getElementById('search-form');
+            const searchInput         = document.getElementById('search-input');
+            const btnClear            = document.getElementById('btn-clear');
+            const filterPills         = document.querySelectorAll('.filter-pill');
+            const recentsSection      = document.getElementById('recents-section');
+            const recentsGrid         = document.getElementById('recents-grid');
+            const recentsSectionCount = document.getElementById('recents-section-count');
+            const btnClearRecents     = document.getElementById('btn-clear-recents');
+
+            const emptyState          = document.getElementById('empty-state');
+            const emptyIcon           = document.getElementById('empty-icon');
+            const emptyTitle          = document.getElementById('empty-title');
+            const emptyDesc           = document.getElementById('empty-desc');
+            const emptyActions        = document.getElementById('empty-actions');
+
+            let activeCategory = 'all';
+
+            function updateCategoryCounts() {
+                let totalCards = 0;
+                categories.forEach(section => {
+                    const catKey = section.getAttribute('data-category');
+                    const count = section.querySelectorAll('.link-card').length;
+                    totalCards += count;
+                    const pillBadge = document.querySelector(`.pill-count[data-count-for="${catKey}"]`);
+                    if (pillBadge) pillBadge.textContent = count;
+                });
+                const allBadge = document.getElementById('count-all');
+                if (allBadge) allBadge.textContent = totalCards;
+            }
+            updateCategoryCounts();
+
+            function setActivePill(filterKey) {
+                activeCategory = filterKey;
+                filterPills.forEach(p => {
+                    p.classList.toggle('active', p.getAttribute('data-filter') === filterKey);
+                });
+                applyFilters();
+            }
+
+            function cardMatchesText(card, query) {
+                if (!query) return true;
+                const title = card.dataset.origTitle.toLowerCase();
+                const desc  = card.dataset.origDesc.toLowerCase();
+                const url   = (card.getAttribute('href') || '').toLowerCase();
+                const badge = (card.querySelector('.card-badge')?.textContent || '').toLowerCase();
+                return title.includes(query) || desc.includes(query) || url.includes(query) || badge.includes(query);
+            }
+
+            function renderContextualEmptyState(reason, rawQuery) {
+                emptyActions.innerHTML = '';
+
+                if (reason === 'favorites-empty') {
+                    emptyIcon.innerHTML = `
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>`;
+                    emptyTitle.textContent = 'Aún no tienes enlaces favoritos';
+                    emptyDesc.innerHTML = 'Haz clic en el icono de <strong>estrella</strong> en la esquina superior derecha de cualquier tarjeta para fijarla aquí y tener acceso inmediato.';
+
+                    const btnAll = document.createElement('button');
+                    btnAll.type = 'button';
+                    btnAll.className = 'empty-btn primary';
+                    btnAll.textContent = 'Ver todos los enlaces';
+                    btnAll.addEventListener('click', () => setActivePill('all'));
+                    emptyActions.appendChild(btnAll);
+
+                } else if (reason === 'recents-empty') {
+                    emptyIcon.innerHTML = `
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>`;
+                    emptyTitle.textContent = 'Sin historial de visitas recientes';
+                    emptyDesc.innerHTML = 'Los últimos <strong>8 servicios</strong> que abras desde el panel aparecerán automáticamente aquí ordenados del más reciente al más antiguo.';
+
+                    const btnExplore = document.createElement('button');
+                    btnExplore.type = 'button';
+                    btnExplore.className = 'empty-btn primary';
+                    btnExplore.textContent = 'Explorar servicios';
+                    btnExplore.addEventListener('click', () => setActivePill('all'));
+                    emptyActions.appendChild(btnExplore);
+
+                } else {
+                    emptyIcon.innerHTML = `
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>`;
+                    emptyTitle.textContent = 'No se encontraron coincidencias';
+                    if (rawQuery) {
+                        emptyDesc.innerHTML = `No hay servicios que coincidan con "<strong>${rawQuery.replace(/</g, '&lt;')}</strong>" en esta vista.`;
+                    } else {
+                        emptyDesc.textContent = 'No hay tarjetas disponibles en la selección actual.';
+                    }
+
+                    if (rawQuery) {
+                        const btnClearSearch = document.createElement('button');
+                        btnClearSearch.type = 'button';
+                        btnClearSearch.className = 'empty-btn';
+                        btnClearSearch.textContent = 'Limpiar búsqueda';
+                        btnClearSearch.addEventListener('click', () => {
+                            searchInput.value = '';
+                            applyFilters();
+                            searchInput.focus();
+                        });
+                        emptyActions.appendChild(btnClearSearch);
+                    }
+
+                    if (activeCategory !== 'all') {
+                        const btnAllCats = document.createElement('button');
+                        btnAllCats.type = 'button';
+                        btnAllCats.className = 'empty-btn primary';
+                        btnAllCats.textContent = 'Ver todas las categorías';
+                        btnAllCats.addEventListener('click', () => setActivePill('all'));
+                        emptyActions.appendChild(btnAllCats);
+                    }
+
+                    if (rawQuery) {
+                        const btnGoogle = document.createElement('button');
+                        btnGoogle.type = 'button';
+                        btnGoogle.className = 'empty-btn';
+                        btnGoogle.textContent = 'Buscar en Google';
+                        btnGoogle.addEventListener('click', () => {
+                            window.open(`https://www.google.com/search?q=${encodeURIComponent(rawQuery)}`, '_blank', 'noopener');
+                        });
+                        emptyActions.appendChild(btnGoogle);
+                    }
+                }
+
+                emptyState.style.display = 'block';
+            }
+
+            function renderRecentsView(rawQuery, lowerQuery) {
+                categories.forEach(sec => sec.style.display = 'none');
+                recentsGrid.innerHTML = '';
+
+                if (recents.length === 0) {
+                    recentsSection.style.display = 'none';
+                    renderContextualEmptyState('recents-empty', rawQuery);
+                    return;
+                }
+
+                let visibleRecents = 0;
+
+                recents.forEach(item => {
+                    const sourceCard = cardRegistry.get(item.id);
+                    if (!sourceCard) return;
+                    if (!cardMatchesText(sourceCard, lowerQuery)) return;
+
+                    const clone = sourceCard.cloneNode(true);
+                    clone.style.display = 'flex';
+
+                    applyHighlightToElement(clone.querySelector('.card-title'), sourceCard.dataset.origTitle, rawQuery);
+                    applyHighlightToElement(clone.querySelector('.card-desc'), sourceCard.dataset.origDesc, rawQuery);
+
+                    const timeTag = document.createElement('div');
+                    timeTag.className = 'recent-time-tag';
+                    timeTag.innerHTML = `
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>${formatRelativeTime(item.ts)}</span>
+                    `;
+                    clone.querySelector('.card-content').appendChild(timeTag);
+
+                    const cloneFavBtn = clone.querySelector('.fav-btn');
+                    if (cloneFavBtn) {
+                        const isFav = favorites.includes(item.id);
+                        cloneFavBtn.classList.toggle('is-fav', isFav);
+                        cloneFavBtn.title = isFav ? 'Quitar de favoritos' : 'Añadir a favoritos';
+                        cloneFavBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            toggleFavorite(item.id);
+                        });
+                    }
+
+                    clone.addEventListener('click', () => {
+                        recents = [{ id: item.id, ts: Date.now() }, ...recents.filter(r => r.id !== item.id)].slice(0, MAX_RECENTS);
+                        saveStorageArray(RECENTS_KEY, recents);
+                        updateRecentsCounter();
+                    });
+
+                    recentsGrid.appendChild(clone);
+                    visibleRecents++;
+                });
+
+                if (visibleRecents === 0) {
+                    recentsSection.style.display = 'none';
+                    renderContextualEmptyState('no-matches', rawQuery);
+                } else {
+                    recentsSectionCount.textContent = `${visibleRecents} ${visibleRecents === 1 ? 'visita' : 'visitas'}`;
+                    recentsSection.style.display = 'block';
+                    emptyState.style.display = 'none';
+                }
+            }
+
+            function applyFilters() {
+                const rawQuery   = searchInput.value.trim();
+                const lowerQuery = rawQuery.toLowerCase();
+                btnClear.style.display = rawQuery.length > 0 ? 'flex' : 'none';
+
+                if (activeCategory === 'recents') {
+                    renderRecentsView(rawQuery, lowerQuery);
+                    return;
+                }
+
+                recentsSection.style.display = 'none';
+
+                if (activeCategory === 'favorites' && favorites.length === 0) {
+                    categories.forEach(sec => sec.style.display = 'none');
+                    renderContextualEmptyState('favorites-empty', rawQuery);
+                    return;
+                }
+
+                let totalVisibleCards = 0;
+
+                categories.forEach(section => {
+                    const sectionCategory = section.getAttribute('data-category');
+                    const categoryMatches = (
+                        activeCategory === 'all' ||
+                        activeCategory === 'favorites' ||
+                        activeCategory === sectionCategory
+                    );
+
+                    if (!categoryMatches) {
+                        section.style.display = 'none';
+                        return;
+                    }
+
+                    const cards = section.querySelectorAll('.link-card');
+                    let visibleInCategory = 0;
+
+                    cards.forEach(card => {
+                        const cardId = card.dataset.cardId;
+                        const favMatches  = (activeCategory !== 'favorites' || favorites.includes(cardId));
+                        const textMatches = cardMatchesText(card, lowerQuery);
+
+                        applyHighlightToElement(card.querySelector('.card-title'), card.dataset.origTitle, rawQuery);
+                        applyHighlightToElement(card.querySelector('.card-desc'), card.dataset.origDesc, rawQuery);
+
+                        if (favMatches && textMatches) {
+                            card.style.display = 'flex';
+                            visibleInCategory++;
+                            totalVisibleCards++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    section.style.display = visibleInCategory > 0 ? 'block' : 'none';
+
+                    // Si hay búsqueda activa o filtro de favoritos con coincidencias, auto-expandir temporalmente
+                    if (visibleInCategory > 0 && (rawQuery.length > 0 || activeCategory === 'favorites')) {
+                        setCategoryCollapsed(section, false, false);
+                    } else if (visibleInCategory > 0 && rawQuery.length === 0 && activeCategory !== 'favorites') {
+                        setCategoryCollapsed(section, collapsedCategories.has(sectionCategory), false);
+                    }
+                });
+
+                if (totalVisibleCards === 0) {
+                    renderContextualEmptyState('no-matches', rawQuery);
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            }
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    setActivePill(pill.getAttribute('data-filter'));
+                });
+            });
+
+            btnClearRecents.addEventListener('click', () => {
+                recents = [];
+                saveStorageArray(RECENTS_KEY, recents);
+                updateRecentsCounter();
+                applyFilters();
+            });
+
+            searchInput.addEventListener('input', applyFilters);
+
+            btnClear.addEventListener('click', () => {
+                searchInput.value = '';
+                applyFilters();
+                searchInput.focus();
+            });
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (query) {
+                    const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+                    window.open(googleUrl, '_blank', 'noopener');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== searchInput) {
+                    e.preventDefault();
+                    searchInput.focus();
+                } else if (e.key === 'Escape') {
+                    if (palettePopover.classList.contains('open')) {
+                        palettePopover.classList.remove('open');
+                        paletteToggleBtn.classList.remove('active');
+                    } else if (document.activeElement === searchInput) {
+                        searchInput.value = '';
+                        applyFilters();
+                        searchInput.blur();
+                    }
+                }
+            });
+
+            /* ----------------------------------------------------------------------
+               8. BOTÓN FLOTANTE "VOLVER ARRIBA"
+               ---------------------------------------------------------------------- */
+            const backToTopBtn = document.getElementById('back-to-top');
+
+            function toggleBackToTop() {
+                if (window.scrollY > 280) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            }
+
+            window.addEventListener('scroll', toggleBackToTop, { passive: true });
+            toggleBackToTop();
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
