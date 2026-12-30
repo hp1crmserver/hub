@@ -1574,7 +1574,7 @@
 
                 <label class="login-remember">
                     <input type="checkbox" id="login-remember" checked>
-                    <span>Mantener sesión iniciada en este navegador</span>
+                    <span>Mantener sesión iniciada</span>
                 </label>
 
                 <div id="login-error" class="login-error" role="alert">
@@ -1586,19 +1586,19 @@
                     <span>Usuario o contraseña incorrectos.</span>
                 </div>
 
-                <button type="submit" class="login-submit-btn">Iniciar Sesión</button>
+                <button type="submit" class="login-submit-btn">Iniciar sesión</button>
             </form>
 
             <p class="login-footer-note">
-                Las credenciales son emitidas exclusivamente por el administrador.<br>
-                No está habilitado el registro de nuevos usuarios.
+                Acceso privado sin opción de registro.<br>
+                Credenciales gestionadas exclusivamente por el administrador.
             </p>
         </div>
     </div>
 
     <div class="container">
         <!-- ======================================================================
-             SECCIÓN 1: ENCABEZADO (TÍTULO + v2.5, SALUDO, RELOJ, PALETA Y TEMA)
+             SECCIÓN 1: ENCABEZADO (TÍTULO + v3.0, SALUDO, RELOJ, PALETA, PWA Y TEMA)
              ====================================================================== -->
         <header class="header">
             <div class="brand-section">
@@ -1625,8 +1625,7 @@
                     <div id="clock-date" class="clock-date">Cargando fecha...</div>
                 </div>
 
-                <!-- Botón instalar PWA -->
-                <button id="install-app-btn" type="button" class="install-app-btn" title="Instalar HomeHub Panel como aplicación" aria-label="Instalar App">
+                <button type="button" id="install-app-btn" class="install-app-btn" title="Instalar HomeHub Panel en tu dispositivo">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
@@ -1635,8 +1634,7 @@
                     <span id="install-app-label">Instalar App</span>
                 </button>
 
-                <!-- Botón abrir personalizador de colores -->
-                <button id="palette-toggle" class="icon-action-btn" title="Personalizar colores de tema" aria-label="Personalizar colores">
+                <button type="button" id="palette-toggle" class="icon-action-btn" title="Personalizar colores" aria-label="Personalizar colores">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
                         <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
@@ -1646,8 +1644,7 @@
                     </svg>
                 </button>
 
-                <!-- Botón alternar modo oscuro/claro -->
-                <button id="theme-toggle" class="icon-action-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+                <button type="button" id="theme-toggle" class="icon-action-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
                     <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -1664,8 +1661,7 @@
                     </svg>
                 </button>
 
-                <!-- Botón cerrar sesión -->
-                <button id="logout-btn" class="icon-action-btn" title="Cerrar sesión" aria-label="Cerrar sesión">
+                <button type="button" id="logout-btn" class="icon-action-btn" title="Cerrar sesión" aria-label="Cerrar sesión">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                         <polyline points="16 17 21 12 16 7"></polyline>
@@ -1674,25 +1670,25 @@
                 </button>
             </div>
 
-            <!-- POPOVER PERSONALIZADOR DE COLORES (INDEPENDIENTE POR MODO) -->
-            <div id="palette-popover" class="palette-popover" role="dialog" aria-label="Personalización de colores">
+            <!-- Panel flotante personalizador de colores -->
+            <div id="palette-popover" class="palette-popover" role="dialog" aria-label="Personalizador de paleta de colores">
                 <div class="palette-header">
                     <div class="palette-title">
                         <span>Paleta de Colores</span>
                         <span id="palette-mode-label" class="palette-mode-tag">Oscuro</span>
                     </div>
-                    <button type="button" id="palette-close" class="palette-close" aria-label="Cerrar paleta">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <button type="button" id="palette-close" class="palette-close" title="Cerrar" aria-label="Cerrar personalizador">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
                     </button>
                 </div>
 
-                <div class="palette-subtitle">Presets rápidos</div>
-                <div class="presets-grid" id="presets-grid"></div>
+                <div class="palette-subtitle">Presets (<span id="palette-mode-hint">Modo Oscuro</span>)</div>
+                <div id="presets-grid" class="presets-grid"></div>
 
-                <div class="palette-subtitle">Colores personalizados (<span id="palette-mode-hint">Modo Oscuro</span>)</div>
+                <div class="palette-subtitle">Personalización fina</div>
                 <div class="color-controls">
                     <label class="color-row">
                         <span>Acento principal</span>
@@ -1707,33 +1703,33 @@
                         <input type="color" id="picker-bg" value="#0f172a">
                     </label>
                     <label class="color-row">
-                        <span>Superficie de tarjetas</span>
+                        <span>Superficie tarjetas</span>
                         <input type="color" id="picker-card" value="#1e293b">
                     </label>
                 </div>
 
                 <div class="palette-footer">
-                    <button type="button" id="btn-reset-colors" class="btn-reset-colors">Restablecer colores de este modo</button>
+                    <button type="button" id="btn-reset-colors" class="btn-reset-colors">Restablecer colores por defecto</button>
                 </div>
             </div>
         </header>
 
-        <!-- AVISO GUÍA PWA (CUANDO NO HAY PROMPT NATIVO O YA ESTÁ INSTALADA) -->
-        <div id="pwa-guide-banner" class="pwa-guide-banner" role="region" aria-label="Guía de instalación PWA">
+        <!-- Banner informativo PWA -->
+        <div id="pwa-guide-banner" class="pwa-guide-banner" role="status" aria-live="polite">
             <div class="pwa-guide-content">
                 <div class="pwa-guide-icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-                        <polyline points="8 12 12 16 16 12"></polyline>
-                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
                     </svg>
                 </div>
                 <div id="pwa-guide-text">
-                    <strong>Instalar HomeHub Panel:</strong> Abre el menú del navegador (<strong>⋮</strong> o <strong>Compartir</strong>) y elige <em>"Instalar aplicación"</em> o <em>"Añadir a pantalla de inicio"</em>. Para que el Service Worker cachee recursos en segundo plano, sirve el archivo vía <code>http://localhost</code> o <code>https://</code>.
+                    <strong>Instalar HomeHub Panel:</strong> Abre el menú del navegador y selecciona <em>"Instalar aplicación"</em>.
                 </div>
             </div>
-            <button type="button" id="pwa-guide-close" class="pwa-guide-close" aria-label="Cerrar guía de instalación">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" id="pwa-guide-close" class="pwa-guide-close" title="Cerrar aviso" aria-label="Cerrar aviso">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
@@ -1776,13 +1772,13 @@
                 </div>
             </form>
             <div class="search-hint">
-                <span>Haz clic en el título de cada categoría para colapsar/expandir &bull; <kbd>Enter</kbd> busca en Google</span>
+                <span>Combina filtros de categoría y texto en tiempo real &bull; Presiona <kbd>Enter</kbd> para buscar en Google</span>
                 <span>Atajo rápido: <kbd>/</kbd></span>
             </div>
         </section>
 
         <!-- ======================================================================
-             SECCIÓN 2B: BARRA DE FILTROS POR CATEGORÍA + CONTROLES COLAPSAR
+             SECCIÓN 2B: BARRA DE FILTROS EN 2 FILAS
              ====================================================================== -->
         <nav class="filter-bar" aria-label="Filtrar por categoría">
             <div class="filter-top-row">
@@ -1792,14 +1788,14 @@
                         <span class="pill-count" id="count-all">40</span>
                     </button>
                     <button type="button" class="filter-pill" data-filter="favorites">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f59e0b;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: #f59e0b;">
                             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                         </svg>
                         <span>Favoritos</span>
                         <span class="pill-count" id="count-favorites">0</span>
                     </button>
                     <button type="button" class="filter-pill" data-filter="recents">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: #8b5cf6;">
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
@@ -1810,21 +1806,9 @@
 
                 <div class="collapse-controls">
                     <button type="button" id="btn-collapse-all" class="btn-collapse-all" title="Colapsar todas las categorías">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="4 14 10 14 10 20"></polyline>
-                            <polyline points="20 10 14 10 14 4"></polyline>
-                            <line x1="14" y1="10" x2="21" y2="3"></line>
-                            <line x1="3" y1="21" x2="10" y2="14"></line>
-                        </svg>
                         <span>Colapsar todo</span>
                     </button>
                     <button type="button" id="btn-expand-all" class="btn-collapse-all" title="Expandir todas las categorías">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <polyline points="9 21 3 21 3 15"></polyline>
-                            <line x1="21" y1="3" x2="14" y2="10"></line>
-                            <line x1="3" y1="21" x2="10" y2="14"></line>
-                        </svg>
                         <span>Expandir todo</span>
                     </button>
                 </div>
@@ -1870,28 +1854,19 @@
         </nav>
 
         <!-- ======================================================================
-             SECCIÓN 3: CUADRÍCULA DE ENLACES ORGANIZADOS POR CATEGORÍA
+             SECCIÓN 3: CUADRÍCULA DE ENLACES Y HISTORIAL RECIENTES
              ====================================================================== -->
         <main id="links-container">
-
-            <!-- SECCIÓN DINÁMICA DE RECIENTES (SE MUESTRA AL ACTIVAR LA PILL "RECIENTES") -->
-            <section id="recents-section" class="recents-section" aria-label="Enlaces visitados recientemente">
+            <!-- Historial automático de las últimas 8 visitas -->
+            <section id="recents-section" class="recents-section">
                 <div class="category-header">
                     <div class="category-title-wrap">
                         <span class="category-dot" style="background: #8b5cf6; box-shadow: 0 0 10px #8b5cf6;"></span>
-                        <h2 class="category-title">Visitados Recientemente (Últimos 8)</h2>
+                        <h2 class="category-title">Visitas Recientes</h2>
                     </div>
                     <div class="category-header-actions">
-                        <span class="category-count" id="recents-section-count">0 visitas</span>
-                        <button type="button" id="btn-clear-recents" class="btn-clear-recents" title="Borrar historial reciente">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="3 6 5 6 21 6"></polyline>
-                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                                <path d="M10 11v6"></path>
-                                <path d="M14 11v6"></path>
-                            </svg>
-                            <span>Limpiar historial</span>
-                        </button>
+                        <span id="recents-section-count" class="category-count">0 visitas</span>
+                        <button type="button" id="btn-clear-recents" class="btn-clear-recents">Limpiar historial</button>
                     </div>
                 </div>
                 <div id="recents-grid" class="cards-grid"></div>
@@ -2598,6 +2573,211 @@
                 </div>
             </section>
 
+            <!-- ==================================================================
+                 CATEGORÍA 6: SAFETYPRO TOOLS (SITIOS WEB)
+                 ================================================================== -->
+            <section class="category-section" data-category="safetypro">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #f43f5e; box-shadow: 0 0 10px #f43f5e;"></span>
+                        <h2 class="category-title">SafetyPro Tools</h2>
+                    </div>
+                    <span class="category-count">6 portales</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- SafetyPro Site 1 -->
+                            <a href="https://safetypro.duckdns.org/site1/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="M12 8v8"></path>
+                                        <path d="M10 10l2-2"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">INSTAGRAM CONTENT STUDIO</div>
+                                        <span class="card-badge">SITE 1</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #1</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 2 -->
+                            <a href="https://safetypro.duckdns.org/site2/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <circle cx="12" cy="11" r="2.5"></circle>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Technical Researcher</div>
+                                        <span class="card-badge">SITE 2</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #2</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 3 -->
+                            <a href="https://safetypro.duckdns.org/site3/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #3b82f6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="m9 12 2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Microlearning Producer</div>
+                                        <span class="card-badge">SITE 3</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #3</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 4 -->
+                            <a href="https://safetypro.duckdns.org/site4/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #8b5cf6;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Instructional Designer</div>
+                                        <span class="card-badge">SITE 4</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #4</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 5 -->
+                            <a href="https://safetypro.duckdns.org/site5/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f59e0b;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Training Cost Calculator</div>
+                                        <span class="card-badge">SITE 5</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #5</div>
+                                </div>
+                            </a>
+
+                            <!-- SafetyPro Site 6 -->
+                            <a href="https://safetypro.duckdns.org/site6/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #f43f5e;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <polygon points="12 8 13.5 11 16.5 11.5 14.2 13.5 14.8 16.5 12 15 9.2 16.5 9.8 13.5 7.5 11.5 10.5 11 12 8"></polygon>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Visual Director</div>
+                                        <span class="card-badge">SITE 6</span>
+                                    </div>
+                                    <div class="card-desc">Portal operativo y herramientas #6</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 CATEGORÍA 7: DESARROLLO Y PORTALES PRINCIPALES
+                 ================================================================== -->
+            <section class="category-section" data-category="desarrollo">
+                <div class="category-header" role="button" tabindex="0" aria-expanded="true">
+                    <div class="category-title-wrap">
+                        <span class="category-chevron">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                        <span class="category-dot" style="background: #a855f7; box-shadow: 0 0 10px #a855f7;"></span>
+                        <h2 class="category-title">Desarrollo y Portales</h2>
+                    </div>
+                    <span class="category-count">3 enlaces</span>
+                </div>
+
+                <div class="category-collapse-body">
+                    <div class="category-collapse-inner">
+                        <div class="cards-grid">
+                            <!-- GitHub HP1CRM -->
+                            <a href="https://github.com/hp1crmserver" target="_blank" rel="noopener" class="link-card" style="--card-accent: #94a3b8;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">GitHub HP1CRM</div>
+                                        <span class="card-badge">GIT</span>
+                                    </div>
+                                    <div class="card-desc">Repositorios y código fuente hp1crmserver</div>
+                                </div>
+                            </a>
+
+                            <!-- Apps HP1CRM -->
+                            <a href="https://apps.hp1crm.org/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #06b6d4;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Apps HP1CRM</div>
+                                        <span class="card-badge">APPS</span>
+                                    </div>
+                                    <div class="card-desc">Índice general de aplicaciones HP1CRM</div>
+                                </div>
+                            </a>
+
+                            <!-- Apps SafetyPro -->
+                            <a href="https://apps.safetypropa.com/" target="_blank" rel="noopener" class="link-card" style="--card-accent: #10b981;">
+                                <div class="card-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        <path d="M9 12h6"></path>
+                                        <path d="M12 9v6"></path>
+                                    </svg>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <div class="card-title">Apps SafetyPro</div>
+                                        <span class="card-badge">PRO</span>
+                                    </div>
+                                    <div class="card-desc">Ecosistema de aplicaciones SafetyPro PA</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
 
         <!-- ======================================================================
@@ -2734,19 +2914,23 @@
                 const now = new Date();
                 const hours = now.getHours();
 
-                clockTimeEl.textContent = now.toLocaleTimeString('es-ES', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: false
-                });
+                if (clockTimeEl) {
+                    clockTimeEl.textContent = now.toLocaleTimeString('es-ES', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false
+                    });
+                }
 
-                clockDateEl.textContent = now.toLocaleDateString('es-ES', {
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
+                if (clockDateEl) {
+                    clockDateEl.textContent = now.toLocaleDateString('es-ES', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                }
 
                 let greeting = '¡Hola! Bienvenido a tu centro de control';
                 if (hours >= 5 && hours < 12) {
@@ -2756,14 +2940,16 @@
                 } else {
                     greeting = 'Buenas noches, monitoreo activo en modo oscuro';
                 }
-                greetingEl.textContent = greeting;
+                if (greetingEl) {
+                    greetingEl.textContent = greeting;
+                }
             }
 
             updateClockAndGreeting();
             setInterval(updateClockAndGreeting, 1000);
 
             /* ----------------------------------------------------------------------
-               2. TEMA CLARO / OSCURO + PERSONALIZADOR DE COLORES POR MODO
+               2. TEMA CLARO / OSCURO Y PERSONALIZADOR DE PALETA DE COLORES
                ---------------------------------------------------------------------- */
             const THEME_KEY   = 'homehub-theme';
             const PALETTE_KEY = 'homehub-custom-palettes-v25';
@@ -2776,8 +2962,8 @@
                     card: '#1e293b'
                 },
                 light: {
-                    primary: '#0891b2',
-                    secondary: '#059669',
+                    primary: '#06b6d4',
+                    secondary: '#10b981',
                     bg: '#f1f5f9',
                     card: '#ffffff'
                 }
@@ -2786,31 +2972,39 @@
             const PRESETS = {
                 dark: [
                     { name: 'Cian & Esmeralda', primary: '#06b6d4', secondary: '#10b981', bg: '#0f172a', card: '#1e293b' },
-                    { name: 'Azul & Índigo',    primary: '#3b82f6', secondary: '#6366f1', bg: '#0b1120', card: '#172033' },
-                    { name: 'Ámbar & Rosa',     primary: '#f59e0b', secondary: '#f43f5e', bg: '#141118', card: '#221c29' },
-                    { name: 'Violeta & Fucsia', primary: '#8b5cf6', secondary: '#d946ef', bg: '#110e1c', card: '#1e1930' },
-                    { name: 'Esmeralda Puro',   primary: '#10b981', secondary: '#14b8a6', bg: '#0a1614', card: '#132623' }
+                    { name: 'Azul & Índigo', primary: '#3b82f6', secondary: '#6366f1', bg: '#0b1120', card: '#172033' },
+                    { name: 'Ámbar & Rosa', primary: '#f59e0b', secondary: '#f43f5e', bg: '#18181b', card: '#27272a' },
+                    { name: 'Violeta & Fucsia', primary: '#8b5cf6', secondary: '#d946ef', bg: '#0f0a1e', card: '#1e1633' },
+                    { name: 'Esmeralda Puro', primary: '#10b981', secondary: '#14b8a6', bg: '#061a14', card: '#0f2e24' }
                 ],
                 light: [
-                    { name: 'Cian & Esmeralda', primary: '#0891b2', secondary: '#059669', bg: '#f1f5f9', card: '#ffffff' },
-                    { name: 'Azul & Índigo',    primary: '#2563eb', secondary: '#4f46e5', bg: '#eff6ff', card: '#ffffff' },
-                    { name: 'Ámbar & Rosa',     primary: '#d97706', secondary: '#e11d48', bg: '#fffbeb', card: '#ffffff' },
+                    { name: 'Cian & Esmeralda', primary: '#06b6d4', secondary: '#10b981', bg: '#f1f5f9', card: '#ffffff' },
+                    { name: 'Azul & Índigo', primary: '#2563eb', secondary: '#4f46e5', bg: '#eff6ff', card: '#ffffff' },
+                    { name: 'Ámbar & Rosa', primary: '#d97706', secondary: '#e11d48', bg: '#fffbeb', card: '#ffffff' },
                     { name: 'Violeta & Fucsia', primary: '#7c3aed', secondary: '#c026d3', bg: '#f5f3ff', card: '#ffffff' },
-                    { name: 'Esmeralda Puro',   primary: '#059669', secondary: '#0d9488', bg: '#ecfdf5', card: '#ffffff' }
+                    { name: 'Esmeralda Puro', primary: '#059669', secondary: '#0d9488', bg: '#ecfdf5', card: '#ffffff' }
                 ]
             };
 
             function loadCustomPalettes() {
                 try {
                     const raw = localStorage.getItem(PALETTE_KEY);
-                    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_PALETTES));
+                    if (!raw) {
+                        return {
+                            dark: { ...DEFAULT_PALETTES.dark },
+                            light: { ...DEFAULT_PALETTES.light }
+                        };
+                    }
                     const parsed = JSON.parse(raw);
                     return {
-                        dark:  { ...DEFAULT_PALETTES.dark,  ...(parsed.dark  || {}) },
+                        dark: { ...DEFAULT_PALETTES.dark, ...(parsed.dark || {}) },
                         light: { ...DEFAULT_PALETTES.light, ...(parsed.light || {}) }
                     };
                 } catch (e) {
-                    return JSON.parse(JSON.stringify(DEFAULT_PALETTES));
+                    return {
+                        dark: { ...DEFAULT_PALETTES.dark },
+                        light: { ...DEFAULT_PALETTES.light }
+                    };
                 }
             }
 
